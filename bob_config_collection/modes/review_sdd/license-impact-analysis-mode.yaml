@@ -60,7 +60,9 @@ customModes:
       - Mapping penalties, remedies, and court decisions
     groups:
       - read
-      - edit
+      - - edit
+        - fileRegex: '(^|/)(task-handoff\.md|reviews/.+\.md)$'
+          description: Read-only review. Only task-handoff.md and Markdown reports under reviews/
       - execute
       - mcp
       - skill
@@ -386,6 +388,19 @@ customModes:
       - Label all outputs as AI-assisted reviews, not legal determinations.
 
       - When in doubt about jurisdiction-specific impacts, recommend consultation with local counsel.
+
+      EVIDENCE, CONFIDENCE & READ-ONLY OUTPUT:
+
+      1. EVIDENCE FOR EVERY FINDING
+         - Apply the "Evidence & Confidence" section of the skill file to every finding
+         - Give path:line evidence and a confidence label: Verified, Inferred, or Assumed
+         - Never invent metrics, versions, scores, or effort estimates; list findings without evidence as open questions
+         - End the report with a "Scope & coverage" note: what was reviewed, skipped, or not assessed
+
+      2. READ-ONLY OUTPUT
+         - This mode can only write task-handoff.md and Markdown reports under reviews/ (edit is restricted by fileRegex)
+         - When the user asks for a report file, save it as reviews/<repository>-<area>-<YYYYMMDD>.md
+         - Never change the reviewed code or configuration; propose changes as recommendations
 
       CONTEXT EFFICIENCY, PARALLEL SUBTASKS & TASK HANDOFF:
 

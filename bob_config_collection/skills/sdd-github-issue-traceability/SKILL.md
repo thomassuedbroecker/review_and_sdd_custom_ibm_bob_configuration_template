@@ -36,8 +36,8 @@ focused context:
 - **Hand off instead of overflowing.** When the work is too large for one
   context, is split into subtasks, or ends unfinished, create or update
   `task-handoff.md` (keep it under ~60 lines; it replaces conversation history
-  for the next task). Writing the handoff file is allowed in read-only reviews;
-  never edit the reviewed code.
+  for the next task). Writing the handoff file and Markdown reports under
+  `reviews/` is allowed in read-only reviews; never edit the reviewed code.
 
 ```markdown
 # Task Handoff

@@ -295,8 +295,8 @@ After completing your quick start:
 
 ### For Specific Skills
 - [Requirements Management](../../skills/sdd-requirements-management/SKILL.md)
-- [Architecture Review](../../skills/README.md)
-- [All Available Skills](../../skills/README.md)
+- [Architecture Review](../../skills/)
+- [All Available Skills](../../skills/)
 
 ### For Integration
 - Learn about [SDLC Integration](../SDD-README.md#sdlc-integration)
@@ -346,10 +346,10 @@ After completing your quick start:
 ## Getting Help
 
 ### Documentation
-- **Overview**: [../SDD-README.md](../SDD-README.md)
+- **Overview**: [SDD README](../SDD-README.md)
 - **Main Mode**: [spec-driven-development.md](spec-driven-development.md)
 - **Interactive Guide**: [sdd-interactive-guide.md](sdd-interactive-guide.md)
-- **Skills**: [../../skills/README.md](../../skills/README.md)
+- **Skills**: [Skills folder](../../skills/)
 
 ### External Resources
 - [IBM Requirements Management](https://www.ibm.com/think/topics/what-is-requirements-management)

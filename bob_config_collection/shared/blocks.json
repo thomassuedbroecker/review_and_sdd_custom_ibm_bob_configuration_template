@@ -1,0 +1,50 @@
+{
+  "$comment": "Single source for text blocks repeated across skills and modes. Edit the fragment, then run `npm run shared:apply` in bob_config_collection/code. `npm run shared:check` (and `npm test`) fail on drift. Paths are relative to bob_config_collection/.",
+  "skillSections": [
+    {
+      "heading": "## Context Efficiency & Task Handoff",
+      "fragment": "skill-context-efficiency.md",
+      "files": "skills/*/SKILL.md",
+      "alsoIn": ["templates/SKILL.md"]
+    },
+    {
+      "heading": "## Evidence & Confidence",
+      "fragment": "skill-evidence-and-confidence.md",
+      "insertAfter": "## Context Efficiency & Task Handoff",
+      "files": [
+        "skills/sdd-security-threat-modeling/SKILL.md",
+        "skills/sdd-scalability-performance/SKILL.md",
+        "skills/sdd-architecture-patterns/SKILL.md",
+        "skills/sdd-maintainability-technical-debt/SKILL.md",
+        "skills/sdd-documentation-review/SKILL.md",
+        "skills/sdd-twelve-factor-compliance/SKILL.md",
+        "skills/sdd-business-alignment/SKILL.md",
+        "skills/sdd-mermaid-diagram-readability/SKILL.md",
+        "templates/SKILL.md"
+      ]
+    }
+  ],
+  "modeBlocks": [
+    {
+      "start": "CONTEXT EFFICIENCY, PARALLEL SUBTASKS & TASK HANDOFF:",
+      "fragment": "mode-context-efficiency.txt",
+      "files": "modes/*/*-mode.yaml"
+    },
+    {
+      "start": "EVIDENCE, CONFIDENCE & READ-ONLY OUTPUT:",
+      "fragment": "mode-review-evidence.txt",
+      "insertBefore": "MULTI-AREA FAN-OUT:|CONTEXT EFFICIENCY, PARALLEL SUBTASKS & TASK HANDOFF:",
+      "files": [
+        "modes/review_sdd/arch-review-mode.yaml",
+        "modes/review_sdd/security-review-mode.yaml",
+        "modes/review_sdd/scalability-review-mode.yaml",
+        "modes/review_sdd/patterns-review-mode.yaml",
+        "modes/review_sdd/maintainability-review-mode.yaml",
+        "modes/review_sdd/documentation-review-mode.yaml",
+        "modes/review_sdd/twelve-factor-review-mode.yaml",
+        "modes/review_sdd/business-alignment-review-mode.yaml",
+        "modes/review_sdd/license-impact-analysis-mode.yaml"
+      ]
+    }
+  ]
+}

@@ -65,11 +65,45 @@ that exist only in the collection (currently `license-impact-analysis`) are not
 added to the out-of-the-box workspace. Install them with the extension, or with
 `node src/tools/sync-workspace.js --target ../.. --all`.
 
-The sync covers modes and skills only. Guides, diagrams, and other files under
-`.bob/documentation/` are maintained by hand next to their collection copies
-under `bob_config_collection/modes/review_sdd/references/`, because their
-relative links differ between the two locations. When you change one copy,
-update the other.
+The sync also covers support files that already exist in `.bob/`: guides,
+diagrams, images, scripts, `KNOWLEDGE_SOURCES.md`, `RESOURCE_LICENSES.md`, and
+the mode READMEs (`README-ARCHITECTURE-REVIEW.md`, `SDD-README.md`, …). Relative
+Markdown links and `SKILLS/…` / `Modes/SDD/…` paths are rewritten for the
+installed location, so edit only the collection copy under
+`bob_config_collection/modes/review_sdd/`. Text blocks that repeat across skills
+and modes (context efficiency, evidence & confidence) come from
+[`bob_config_collection/shared/`](./bob_config_collection/shared/); the sync
+regenerates them first.
+
+## How It Works
+
+```mermaid
+flowchart LR
+  accTitle: How a review request flows through modes and skills
+  accDescr: A prompt selects a mode, the mode reads its skill files, arch-review fans out one subtask per skill, and findings with evidence are returned or saved under reviews.
+  P[User prompt] --> M["Mode<br/>.bob/custom_modes.yaml"]
+  M -->|reads first| S["Skill<br/>.bob/skills/*/SKILL.md"]
+  M -->|arch-review only| T[One subtask per skill]
+  T --> S
+  S --> F["Findings<br/>path:line evidence + confidence"]
+  F --> R["Report<br/>chat or reviews/*.md"]
+  F -.->|too large or unfinished| H[task-handoff.md]
+```
+
+- A **mode** is a Bob persona: role, tool permissions (`groups`), and
+  instructions. A **skill** is the methodology a mode must read before it
+  produces findings: process, checklist, and output format.
+- In the YAML sources, modes reference skills as `SKILLS/<skill>/SKILL.md`; the
+  sync and the extension rewrite this to `.bob/skills/<skill>/SKILL.md`.
+- Review modes are read-only by permission, not only by instruction: their
+  `edit` group carries a `fileRegex` that allows only `task-handoff.md` and
+  Markdown reports under `reviews/`. The `execute` group stays enabled so that
+  reviews can run read-only commands such as `git log` or `npm ls`; treat shell
+  access accordingly in untrusted repositories.
+- Every review skill has an **Evidence & Confidence** section: each finding
+  cites `path:line` evidence and is labelled `Verified`, `Inferred`, or
+  `Assumed`. Findings without evidence become open questions, and each report
+  ends with a scope and coverage note.
 
 ## What This Template Configures in Your IDE
 
@@ -79,7 +113,7 @@ configured.
 | Item | File | What it does | Network access |
 |---|---|---|---|
 | 11 custom modes | [`.bob/custom_modes.yaml`](./.bob/custom_modes.yaml) | Adds the review, SDD, gap-detector, and issue-generator modes | None of their own |
-| 12 skills | [`.bob/skills/`](./.bob/skills/) | Methodology files that the modes read | None |
+| 13 skills | [`.bob/skills/`](./.bob/skills/) | Methodology files that the modes read | None |
 | GitHub MCP server | [`.bob/mcp.json`](./.bob/mcp.json) | Starts `@modelcontextprotocol/server-github@2025.4.8` with `npx`; uses `GITHUB_PERSONAL_ACCESS_TOKEN` from your environment; no tool is pre-approved | npm registry (download) and GitHub API |
 | Task-history export hook | [`.bob/settings.json`](./.bob/settings.json), [`.bob/hooks/export-task-history.mjs`](./.bob/hooks/export-task-history.mjs) | On every Bob `Stop` event, reads the current task from local Bob storage (`~/.bob/db/bob.db`) and writes the full conversation to `task-history/<NN>_<title>/`. Used as evidence by the `ai-regulatory-compliance` skill. Runs only in a trusted workspace | None |
 | Bob context exclusions | [`.bobignore`](./.bobignore) | Keeps `.env` out of Bob's context | None |
@@ -103,7 +137,7 @@ For everything else, see the
 ## What It Does
 
 - **11 Custom Modes** in `.bob/`: orchestrator review mode, 7 focused review modes, spec-driven development mode, configuration gap detector, and GitHub issue generator. The collection adds a 12th mode, license impact analysis, which you can install with the extension
-- **12 Reusable Skills**: architecture review domains, SDLC discovery and gap analysis, requirements management, requirements traceability analysis, GitHub issue traceability, and AI regulatory compliance provenance
+- **13 Reusable Skills**: architecture review domains, Mermaid diagram readability, SDLC discovery and gap analysis, requirements management, requirements traceability analysis, GitHub issue traceability, and AI regulatory compliance provenance
 - **Comprehensive Architecture Reviews**: Conduct multi-dimensional reviews using specialized skills covering security, scalability, patterns, maintainability, and more
 - **Spec-Driven Development**: Manage requirements, craft prompts, and maintain traceability throughout the development lifecycle
 - **Adaptive Configuration**: Use the Grill Me discovery pattern to clarify SDLC intent, detect gaps, and propose new capabilities based on emerging requirements
@@ -221,7 +255,7 @@ modes, path resolution details, and troubleshooting.
 
 ### 1. Explore Pre-existing Configuration
 Review the available modes and skills to understand capabilities:
-- Browse the [12 specialized skills](./.bob/skills/README.md) for different review areas
+- Browse the [13 specialized skills](./.bob/skills/README.md) for different review areas
 - Study the [Architecture Review documentation](./.bob/documentation/README-ARCHITECTURE-REVIEW.md)
 - Review [Spec-Driven Development guide](./.bob/documentation/SDD-README.md)
 - Review the [knowledge source map](./.bob/documentation/KNOWLEDGE_SOURCES.md)
@@ -247,8 +281,9 @@ Review the available modes and skills to understand capabilities:
 | 🔍 Configuration Gap Detector | Proposes missing capabilities when the current setup is insufficient |
 | 📋 GitHub Issue Generator | Converts todo lists and findings into GitHub issues |
 
-The configuration also includes **12 reusable skills**: seven architecture
-review skills, one SDLC discovery and gap-analysis skill, one
+The configuration also includes **13 reusable skills**: seven architecture
+review skills, one Mermaid diagram readability skill, one SDLC discovery and
+gap-analysis skill, one
 requirements-management skill, one requirements-traceability analysis skill,
 one GitHub issue traceability skill, and one AI regulatory compliance
 provenance skill. See the
@@ -274,74 +309,77 @@ for the supported traceability carriers and matrix format.
 ## Demo Workflow
 
 1. Clone this template.
-2. Add a sample repo under /repos.
+2. Add a sample repo under `repos/`.
 3. Start IBM Bob.
 4. Select Architecture Review mode.
 5. Run this prompt:
    "Review security, maintainability, and 12-factor compliance for repos/example-app."
 6. Expected output:
-   - achieved / concerns / not achieved
-   - prioritized findings
+   - achieved / concerns / not achieved, per review area
+   - prioritized findings, each with `path:line` evidence and a confidence label
+     (`Verified`, `Inferred`, `Assumed`)
+   - open questions for anything without evidence, and a scope & coverage note
    - GitHub issue candidates
 
 ---
 
 ## 💡 Usage Examples
 
-Add code or a repository to your IBM Bob IDE, then follow the examples.
+Add the repository that you want to inspect under [`repos/`](./repos/). The
+nested layout is required because the provided modes are configured at IBM Bob
+project scope.
 
-For this template, add the repository that you want to inspect or use under
-[`repos/`](./repos/). The nested repository layout is required because the
-provided modes are currently configured at IBM Bob project scope.
+The outputs below are **illustrative**. They show the shape of a report, not
+results from a real repository.
 
 ### Example 1: Pre-Production Review
 
 ```
-User: "Review security, scalability, and 12-factor compliance before production"
+User: "Review security, scalability, and 12-factor compliance of repos/shop-api before production"
 
 Bob will:
-1. Read 3 relevant skill files
-2. Apply each skill's methodology
-3. Analyze codebase against checklists
-4. Provide prioritized findings
-5. Recommend critical fixes
+1. Read the 3 relevant skill files (one subtask per skill in Architecture Review mode)
+2. Apply each skill's review process and checklist
+3. Cite evidence for every finding and label its confidence
+4. Merge the summaries into one prioritized report
 
-Output:
-✅ Achieved: OAuth2 implemented, auto-scaling configured
-⚠️ Concerns: No rate limiting, logs not centralized
-❌ Not Achieved: Missing circuit breakers
-💡 Recommendations: [Prioritized action items]
+Output (illustrative):
+| ID     | Finding                          | Severity | Confidence | Evidence                                  |
+|--------|----------------------------------|----------|------------|-------------------------------------------|
+| SEC-01 | Login endpoint has no rate limit | High     | Verified   | repos/shop-api/src/routes/auth.js:18      |
+| SCA-02 | Sessions kept in process memory  | Medium   | Inferred   | repos/shop-api/src/session.js:5 (MemoryStore) |
+| 12F-03 | Logs written to a local file     | Medium   | Verified   | repos/shop-api/config/logger.js:12        |
+Open questions: production replica count and peak load (not in the repository)
+Scope & coverage: src/ and config/ reviewed; infrastructure code not present
 ```
 
 ### Example 2: Technical Debt Assessment
 
 ```
-User: "Analyze technical debt and maintainability"
+User: "Analyze technical debt and maintainability of repos/shop-api"
 
 Bob will:
 1. Read sdd-maintainability-technical-debt/SKILL.md
-2. Analyze code complexity and coupling
-3. Detect code duplication
-4. Assess test coverage
-5. Quantify technical debt
-6. Provide refactoring roadmap
+2. Analyze complexity, coupling, duplication, and test coverage evidence
+3. Rank debt items by impact and risk; size them only from evidence, or ask
 
-Output: Prioritized technical debt backlog with effort estimates
+Output: Prioritized technical-debt backlog with evidence per item. Effort
+estimates appear only when you provide team velocity or sizing rules;
+otherwise they are listed as open questions.
 ```
 
 ### Example 3: Security Audit
 
 ```
-User: "Perform STRIDE threat modeling and check OWASP Top 10"
+User: "Perform STRIDE threat modeling and check OWASP Top 10:2025 for repos/shop-api"
 
 Bob will:
 1. Read sdd-security-threat-modeling/SKILL.md
-2. Identify security gaps and attack vectors
-3. Check for OWASP Top 10 vulnerabilities
-4. Assess authentication/authorization
-5. Provide risk ratings and remediation steps
+2. Build the STRIDE table for the components found in the code
+3. Map findings to OWASP Top 10:2025 categories (alignment, not certification)
+4. Provide risk ratings, evidence, confidence, and remediation steps
 
-Output: Security assessment report with prioritized fixes
+Output: Security assessment report with prioritized, evidence-backed fixes
 ```
 
 ### Example 4: Convert Todo List to GitHub Issues
@@ -364,56 +402,9 @@ Bob will:
 Output: List of created GitHub issues with numbers and links
 ```
 
----
-
-## 🎓 Best Practices
-
-### Mode Selection Strategy
-
-1. **Start with Plan mode** for new projects
-   - Create detailed implementation plan
-   - Break down into clear steps
-   - Get user approval
-
-2. **Switch to Code/Advanced mode** for implementation
-   - Execute approved plan
-   - Make code changes
-   - Run tests
-
-3. **Use Architecture Review mode** for validation
-   - Review completed work
-   - Identify issues early
-   - Ensure quality standards
-
-4. **Use Ask mode** for explanations
-   - Understand concepts
-   - Get recommendations
-   - Learn technologies
-
-### Effective Review Requests
-
-#### ✅ Good Examples
-
-**Specific and focused**:
-```
-"Review security for a healthcare application that needs HIPAA compliance"
-```
-
-**With context**:
-```
-"Analyze scalability for an e-commerce platform expecting 10x growth"
-```
-
-**Prioritized**:
-```
-"Focus on security and 12-factor compliance first, then performance"
-```
-
-#### ❌ Avoid These
-
-- "Review the system" (too vague)
-- "Check everything" (no context)
-- "Do all reviews at once and fix all issues" (unrealistic scope)
+For tips on writing effective review requests (be specific, give context,
+prioritize), see the
+[Quick Start guide](./.bob/documentation/guides/QUICK-START.md).
 
 ---
 
@@ -461,12 +452,17 @@ edits the reviewed code.
 
 ### Where the Rules Are Defined
 
-- Skills: the `## Context Efficiency & Task Handoff` section in every
-  `.bob/skills/<skill>/SKILL.md`
-- Modes: the `CONTEXT EFFICIENCY, PARALLEL SUBTASKS & TASK HANDOFF` block at the
-  end of every mode's `customInstructions` in `.bob/custom_modes.yaml`; hard rule 4 in [`AGENTS.md`](./AGENTS.md) summarizes them
-- Keep the section when you customize a skill or create a new one (see the
-  Skill Structure Template below).
+- Source: the fragments in
+  [`bob_config_collection/shared/`](./bob_config_collection/shared/), listed in
+  `shared/blocks.json`. Edit them there and run `npm run sync:template` in
+  `bob_config_collection/code/`; `npm run sync:check` and `npm test` fail when
+  a skill or mode drifts from its fragment.
+- Skills: the generated `## Context Efficiency & Task Handoff` section in every
+  `.bob/skills/<skill>/SKILL.md`, and `## Evidence & Confidence` in every review skill
+- Modes: the generated `CONTEXT EFFICIENCY, PARALLEL SUBTASKS & TASK HANDOFF`
+  block at the end of every mode's `customInstructions` and the
+  `EVIDENCE, CONFIDENCE & READ-ONLY OUTPUT` block in every review mode; hard
+  rule 4 in [`AGENTS.md`](./AGENTS.md) summarizes them
 
 ---
 
@@ -491,17 +487,17 @@ overwrites it. See [Two Ways to Use This Repository](#two-ways-to-use-this-repos
 2. **Create new skills**
 
    ```bash
-   # Copy an existing skill as template (one folder per skill)
+   # Start from the skill template (one folder per skill)
    mkdir -p bob_config_collection/skills/sdd-custom-compliance
-   cp bob_config_collection/skills/sdd-security-threat-modeling/SKILL.md \
+   cp bob_config_collection/templates/SKILL.md \
       bob_config_collection/skills/sdd-custom-compliance/SKILL.md
    ```
 
-   Then customize:
-   - Purpose and expertise areas
-   - Review process and checklists
-   - Output format
-   - Key questions and best practices
+   Then replace the placeholders (frontmatter, purpose, expertise areas, review
+   process, output format, key questions). If the skill produces findings, add
+   its path to the "Evidence & Confidence" `files` list in
+   `bob_config_collection/shared/blocks.json`. Run `npm run sync:template`: it
+   fills in the shared sections and updates `.bob/`.
 
 3. **Update mode configuration**
 
@@ -515,39 +511,12 @@ overwrites it. See [Two Ways to Use This Repository](#two-ways-to-use-this-repos
 
 ### Skill Structure Template
 
-```markdown
-# [Skill Name]
-
-## Purpose
-[What this skill evaluates]
-
-## Expertise Areas
-- [Area 1]
-- [Area 2]
-
-## Context Efficiency & Task Handoff
-[Copy this section unchanged from an existing skill: resume from
-task-handoff.md, load only what is needed, parallelize independent work,
-hand off instead of overflowing]
-
-## Review Process
-### 1. [Step Name]
-- [Checklist item]
-- [Question to ask]
-
-## Output Format
-### ✅ Achieved
-[What's working well]
-
-### ⚠️ Concerns
-[Areas needing attention]
-
-### ❌ Not Achieved
-[Critical gaps]
-
-### 💡 Recommendations
-[Actionable improvements]
-```
+The template is
+[`bob_config_collection/templates/SKILL.md`](./bob_config_collection/templates/SKILL.md).
+Its sections, in order: frontmatter (`name`, `description`), Purpose, Expertise
+Areas, Context Efficiency & Task Handoff (generated), Evidence & Confidence
+(generated), Review Process, Output Format (Achieved, Concerns, Not Achieved,
+Recommendations, Open Questions, Scope & Coverage), and Key Questions.
 
 ---
 
@@ -579,10 +548,12 @@ information the agent cannot infer from mode definitions or skill files:
 
 - **Workspace constraint** — repositories to review must be placed under `repos/`
 - **Mode routing table** — maps a user's intent to the correct mode slug
-- **Hard rules** — three cross-cutting constraints that apply in every mode:
-  1. Always read the skill file before producing findings
+- **Hard rules** — four cross-cutting constraints that apply in every mode:
+  1. Always read the skill file before producing findings; every finding
+     carries `path:line` evidence and a confidence label
   2. Traceability runs through GitHub issues, Markdown, and code only
   3. Unknown domain → escalate to `config-gap-detector` before proceeding
+  4. Small context, parallel subtasks, and task handoff (`task-handoff.md`)
 
 Keep `AGENTS.md` short. Mode-specific behaviour belongs in `.bob/custom_modes.yaml`;
 skill-specific methodology belongs in `.bob/skills/`. Do not duplicate that content here.

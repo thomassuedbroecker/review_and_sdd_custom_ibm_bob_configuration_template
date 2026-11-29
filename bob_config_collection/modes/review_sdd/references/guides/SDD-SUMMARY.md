@@ -20,7 +20,7 @@ This document summarizes the complete Spec-Driven Development (SDD) mode impleme
    - SDLC-specific guidelines for all phases
    - Real-world examples and transformations
 
-3. **[`../sdd-readme.md`](../../sdd-readme.md)**
+3. **[SDD README](../../sdd-readme.md)**
    - Comprehensive documentation hub
    - Getting started guide
    - Workflow examples
@@ -40,28 +40,30 @@ This document summarizes the complete Spec-Driven Development (SDD) mode impleme
    - Requirements elicitation techniques
    - Prioritization frameworks (MoSCoW, Kano, WSJF)
 
-6. **[`../../skills/README.md`](../../../../skills/)** (Updated)
+6. **[Skills folder](../../../../skills/)** (Updated)
    - Added Requirements Management skill (#8)
    - Updated skill count from 7 to 8
    - Updated version to 1.2
 
 ## Structure
 
-```
-Modes/SDD/
-├── sdd-readme.md                           # Documentation hub
-├── sdd-mode.yaml                           # Mode definition
-└── references/
-    └── guides/
-        ├── spec-driven-development.md      # Main SDD mode
-        ├── sdd-interactive-guide.md        # Interactive guide
-        ├── SDD-QUICK-START.md              # Quick start
-        └── SDD-SUMMARY.md                  # This file
+Installed layout in a Bob workspace (the collection source is shown in
+parentheses):
 
-SKILLS/
-├── sdd-requirements-management/SKILL.md   # Requirements skill
-├── sdd-requirements-traceability/SKILL.md # Traceability skill
-└── sdd-sdlc-discovery-gap-analysis/SKILL.md # SDLC discovery
+```
+.bob/
+├── custom_modes.yaml                       # SDD mode (modes/review_sdd/sdd-mode.yaml)
+├── documentation/
+│   ├── SDD-README.md                       # Documentation hub (sdd-readme.md)
+│   └── guides/                             # (references/guides/)
+│       ├── spec-driven-development.md      # Main SDD mode
+│       ├── sdd-interactive-guide.md        # Interactive guide
+│       ├── SDD-QUICK-START.md              # Quick start
+│       └── SDD-SUMMARY.md                  # This file
+└── skills/                                 # (skills/)
+    ├── sdd-requirements-management/SKILL.md     # Requirements skill
+    ├── sdd-requirements-traceability/SKILL.md   # Traceability skill
+    └── sdd-sdlc-discovery-gap-analysis/SKILL.md # SDLC discovery
 ```
 
 ## Key Features
@@ -100,7 +102,7 @@ SKILLS/
 4. Use provided templates
 
 ### For Detailed Learning
-1. Read [`../sdd-readme.md`](../../sdd-readme.md)
+1. Read [SDD README](../../sdd-readme.md)
 2. Study [`spec-driven-development.md`](spec-driven-development.md)
 3. Practice with [`sdd-interactive-guide.md`](sdd-interactive-guide.md)
 4. Reference [`SKILLS/sdd-requirements-management/SKILL.md`](../../../../skills/sdd-requirements-management/SKILL.md)
@@ -164,7 +166,7 @@ All requested resources have been integrated:
 ## Quick Links
 
 - **Start Here**: [SDD-QUICK-START.md](SDD-QUICK-START.md)
-- **Learn More**: [../sdd-readme.md](../../sdd-readme.md)
+- **Learn More**: [SDD README](../../sdd-readme.md)
 - **Main Mode**: [spec-driven-development.md](spec-driven-development.md)
 - **Interactive Guide**: [sdd-interactive-guide.md](sdd-interactive-guide.md)
 - **Requirements Skill**: [SKILLS/sdd-requirements-management/SKILL.md](../../../../skills/sdd-requirements-management/SKILL.md)

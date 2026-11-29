@@ -74,8 +74,10 @@ increase `version` in `package.json` first.
 | `npm test` | Runs all tests in `test/` with the Node.js test runner |
 | `npm run build` | Validates the collection, copies `../modes`, `../skills`, and the install layout to `dist/collection/`, and copies the repository `LICENSE` |
 | `npm run package` | `build`, then `vsce package` → `dist/bob-config-importer-<version>.vsix` |
-| `npm run sync:check` | Exits 1 if the template's `.bob/` differs from the collection |
-| `npm run sync:template` | Updates the template's `.bob/` from the collection |
+| `npm run sync:check` | Exits 1 if a shared block drifted or the template's `.bob/` differs from the collection |
+| `npm run sync:template` | Regenerates shared blocks, then updates the template's `.bob/` (modes, skills, hooks, existing support files) from the collection |
+| `npm run shared:check` | Exits 1 if a skill or mode differs from its fragment in `bob_config_collection/shared/` |
+| `npm run shared:apply` | Regenerates the shared sections of skills and modes from `bob_config_collection/shared/` |
 | `npm run release` | Builds the `.vsix`, its `.sha256`, and the release notes; uploads to GitHub only with `-- --publish` (see [Publish a release](#publish-a-release)) |
 
 `build` fails if a mode references a skill that does not exist, or a skill

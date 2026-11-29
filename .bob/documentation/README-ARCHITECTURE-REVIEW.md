@@ -6,16 +6,19 @@ issue generation.
 
 ## 📋 Overview
 
-This `.bob` configuration provides:
+This configuration provides:
 
-- **11 Custom Modes**
+- **12 Custom Modes** (the template's out-of-the-box `.bob/` ships the first 11;
+  the license impact analysis mode is installed on demand with the extension)
   - 1 orchestrator review mode
   - 7 focused review modes
   - 1 specification-driven development mode
   - 1 configuration gap detection mode
   - 1 GitHub issue generator mode
-- **12 Reusable Skills**
+  - 1 license impact analysis mode
+- **13 Reusable Skills**
   - 7 architecture review skills
+  - 1 Mermaid diagram readability skill
   - 1 SDLC discovery and gap-analysis skill
   - 1 requirements management skill
   - 1 requirements traceability analysis skill
@@ -166,65 +169,79 @@ package is deprecated and should be replaced before production use.
 ## 📚 Available Skills
 
 ### 1. 🎯 Business Alignment
-**File**: `../skills/sdd-business-alignment/SKILL.md`
+**File**: `.bob/skills/sdd-business-alignment/SKILL.md`
 
 Evaluates how well the architecture supports organizational goals and quality attributes.
 
 ### 2. 🔒 Security & Threat Modeling
-**File**: `../skills/sdd-security-threat-modeling/SKILL.md`
+**File**: `.bob/skills/sdd-security-threat-modeling/SKILL.md`
 
 Identifies security gaps, potential attack vectors, and provides security recommendations.
 
 ### 3. 📈 Scalability & Performance
-**File**: `../skills/sdd-scalability-performance/SKILL.md`
+**File**: `.bob/skills/sdd-scalability-performance/SKILL.md`
 
 Evaluates system capacity, identifies bottlenecks, and provides performance optimization recommendations.
 
 ### 4. 🎨 Architecture Patterns
-**File**: `../skills/sdd-architecture-patterns/SKILL.md`
+**File**: `.bob/skills/sdd-architecture-patterns/SKILL.md`
 
 Evaluates pattern usage, identifies anti-patterns, and recommends appropriate patterns.
 
 ### 5. 🔧 Maintainability & Technical Debt
-**File**: `../skills/sdd-maintainability-technical-debt/SKILL.md`
+**File**: `.bob/skills/sdd-maintainability-technical-debt/SKILL.md`
 
 Identifies maintainability issues, quantifies technical debt, and provides refactoring recommendations.
 
 ### 6. 📚 Documentation Review
-**File**: `../skills/sdd-documentation-review/SKILL.md`
+**File**: `.bob/skills/sdd-documentation-review/SKILL.md`
 
 Evaluates documentation completeness, clarity, currency, license notice
 coverage, content-provenance evidence, and mode/skill source alignment.
 
 ### 7. ☁️ 12-Factor Compliance
-**File**: `../skills/sdd-twelve-factor-compliance/SKILL.md`
+**File**: `.bob/skills/sdd-twelve-factor-compliance/SKILL.md`
 
 Evaluates compliance with 12-factor app methodology and provides cloud-native recommendations.
 
 ### 8. 🧭 Requirements Management
-**File**: `../skills/sdd-requirements-management/SKILL.md`
+**File**: `.bob/skills/sdd-requirements-management/SKILL.md`
 
 Supports elicitation, documentation, prioritization, validation, and traceability of requirements.
 
 ### 9. 🔎 SDLC Discovery and Gap Analysis
-**File**: `../skills/sdd-sdlc-discovery-gap-analysis/SKILL.md`
+**File**: `.bob/skills/sdd-sdlc-discovery-gap-analysis/SKILL.md`
 
 Uses the Grill Me discovery pattern to classify the SDLC phase, clarify user
 intent, select modes and skills, and detect missing SDD or architecture-review
 capabilities.
 
 ### 10. 🔗 Requirements Traceability Analysis
-**File**: `../skills/sdd-requirements-traceability/SKILL.md`
+**File**: `.bob/skills/sdd-requirements-traceability/SKILL.md`
 
 Validates forward and backward traceability, detects orphaned artifacts, and
 supports coverage reporting across requirements, design, implementation, and
 tests.
 
 ### 11. 📋 GitHub Issue Traceability
-**File**: `../skills/sdd-github-issue-traceability/SKILL.md`
+**File**: `.bob/skills/sdd-github-issue-traceability/SKILL.md`
 
 Structures GitHub issues with SDLC traceability metadata, issue hierarchy, and
 requirement-to-implementation links.
+
+### 12. ⚖️ AI Regulatory Compliance
+**File**: `.bob/skills/ai-regulatory-compliance/SKILL.md`
+
+Generates an AI Regulatory Compliance Provenance document (EU AI Act, GDPR)
+describing how an application was built with an AI coding assistant. Requires a
+`task-history/` folder of exported session files.
+
+### 13. 🧩 Mermaid Diagram Readability
+**File**: `.bob/skills/sdd-mermaid-diagram-readability/SKILL.md`
+
+Reviews and improves the readability of Mermaid diagrams in Markdown (diagram
+type fit, complexity, labels, accessibility). Used by Documentation Review and
+read by every mode before it writes or changes a Mermaid diagram.
 
 ## 💡 Usage Examples
 
@@ -314,7 +331,7 @@ repos/shop-api/task-handoff.md."*
 ## 🔧 Customization
 
 ### 1. Modify Existing Skills
-Edit files in `../skills/` to:
+Edit the skill files (`.bob/skills/<skill>/SKILL.md`) to:
 - Add organization-specific requirements
 - Include custom compliance checks
 - Reference internal standards
@@ -324,11 +341,11 @@ Edit files in `../skills/` to:
 Copy an existing skill and customize it for your domain.
 
 ### 3. Add New Modes
-Update `.bob/custom_modes.yaml` when a new role, workflow, or behavior style is needed.
+Update the mode definitions (`.bob/custom_modes.yaml`) when a new role, workflow, or behavior style is needed.
 
 ## 📖 Documentation
 
-- **[Skills README](../skills/README.md)** - Detailed skill documentation
+- **[Skills README](../skills/)** - Detailed skill documentation
 - **[Knowledge Sources](KNOWLEDGE_SOURCES.md)** - Where mode and skill guidance comes from
 - **[Architecture Review Quick Start](guides/QUICK-START.md)** - Review-oriented quick start
 - **[Architecture Review Guide](guides/architecture-review-guide.md)** - Detailed review guidance
@@ -338,7 +355,7 @@ Update `.bob/custom_modes.yaml` when a new role, workflow, or behavior style is 
 ## 🆘 Support
 
 For questions or issues:
-1. Review the [Skills README](../skills/README.md)
+1. Review the [Skills README](../skills/)
 2. Check the relevant guide in `guides/`
 3. Review `.bob/custom_modes.yaml`
 4. Use Configuration Gap Detector when capabilities appear incomplete
@@ -376,4 +393,4 @@ For questions or issues:
 **Modes**: 11
 **Skills**: 11
 
-For the latest updates, check `.bob/custom_modes.yaml` and the documentation directory regularly.
+For the latest updates, check `.bob/custom_modes.yaml` and the documentation regularly.

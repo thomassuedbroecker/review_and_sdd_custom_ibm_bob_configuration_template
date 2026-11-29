@@ -34,6 +34,39 @@ test('rewritePaths maps collection paths to the .bob workspace layout', () => {
   ].join('\n'));
 });
 
+test('rewritePaths maps mode files and renamed docs to their workspace paths', () => {
+  const layout = loadLayout();
+  const text = 'edit Modes/SDD/*-mode.yaml or Modes/SDD/sdd-mode.yaml; read Modes/SDD/sdd-readme.md';
+  assert.equal(install.rewritePaths(text, layout, 'review_sdd'),
+    'edit .bob/custom_modes.yaml or .bob/custom_modes.yaml; read .bob/documentation/SDD-README.md');
+});
+
+test('rewriteMarkdownLinks re-points relative links for the installed location', () => {
+  const catalog = loadCatalog(COLLECTION);
+  const src = 'modes/review_sdd/references/guides/QUICK-START.md';
+  const dest = '.bob/documentation/guides/QUICK-START.md';
+  const text = [
+    '[guide](sdd-interactive-guide.md#planning)',
+    '[skill](../../../../skills/sdd-security-threat-modeling/SKILL.md)',
+    '[skills](../../../../skills/)',
+    '[readme](../../sdd-readme.md)',
+    '[modes](../../)',
+    '[scripts](../scripts/run_issue_creator.sh)',
+    '[root](../../../../../automations/README.md)',
+    '[web](https://example.com/x.md) [anchor](#top) ![img](../images/architecture-review.png)',
+  ].join('\n');
+  assert.equal(install.rewriteMarkdownLinks(text, catalog, src, dest), [
+    '[guide](sdd-interactive-guide.md#planning)',
+    '[skill](../../skills/sdd-security-threat-modeling/SKILL.md)',
+    '[skills](../../skills/)',
+    '[readme](../SDD-README.md)',
+    '[modes](../../custom_modes.yaml)',
+    '[scripts](../../scripts/run_issue_creator.sh)',
+    '[root](../../../automations/README.md)',
+    '[web](https://example.com/x.md) [anchor](#top) ![img](../../images/architecture-review.png)',
+  ].join('\n'));
+});
+
 test('upsertModes creates a file from scratch', () => {
   const r = install.upsertModes('', [{ slug: 'a', block: block('a') }]);
   assert.equal(r.text, 'customModes:\n  - slug: a\n    name: x\n');

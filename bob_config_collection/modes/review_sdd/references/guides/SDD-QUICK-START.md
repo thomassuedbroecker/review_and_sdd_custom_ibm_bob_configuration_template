@@ -346,10 +346,10 @@ After completing your quick start:
 ## Getting Help
 
 ### Documentation
-- **Overview**: [../sdd-readme.md](../../sdd-readme.md)
+- **Overview**: [SDD README](../../sdd-readme.md)
 - **Main Mode**: [spec-driven-development.md](spec-driven-development.md)
 - **Interactive Guide**: [sdd-interactive-guide.md](sdd-interactive-guide.md)
-- **Skills**: [../../skills/README.md](../../../../skills/)
+- **Skills**: [Skills folder](../../../../skills/)
 
 ### External Resources
 - [IBM Requirements Management](https://www.ibm.com/think/topics/what-is-requirements-management)

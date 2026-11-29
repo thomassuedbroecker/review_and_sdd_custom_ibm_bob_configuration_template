@@ -455,8 +455,8 @@ See [Real-World Examples](./references/guides/sdd-interactive-guide.md#real-worl
 - **SDLC Discovery and Gap Analysis Skill**: [`SKILLS/sdd-sdlc-discovery-gap-analysis/SKILL.md`](../../skills/sdd-sdlc-discovery-gap-analysis/SKILL.md)
 - **Requirements Traceability Skill**: [`SKILLS/sdd-requirements-traceability/SKILL.md`](../../skills/sdd-requirements-traceability/SKILL.md)
 - **Interactive Guide**: [`./guides/sdd-interactive-guide.md`](./references/guides/sdd-interactive-guide.md)
-- **Skills Overview**: [`../skills/README.md`](../../skills/)
-- **Mode Configuration**: [`../Modes/SDD/sdd-mode.yaml`](./sdd-mode.yaml)
+- **Skills Overview**: [Skills folder](../../skills/)
+- **Mode Configuration**: [`Modes/SDD/sdd-mode.yaml`](./sdd-mode.yaml)
 
 ### External Resources
 

@@ -213,5 +213,5 @@ When updating the Configuration Gap Detector workflow:
 
 - Diagram: [`configuration-gap-detector-usage.drawio`](configuration-gap-detector-usage.drawio)
 - Modes Configuration: [`.bob/custom_modes.yaml`](../../custom_modes.yaml)
-- Skills Overview: [`skills/README.md`](../../skills/README.md)
+- Skills Overview: [`skills/README.md`](../../skills/)
 - Existing Mode Overview: [`custom-modes-overview.md`](custom-modes-overview.md)

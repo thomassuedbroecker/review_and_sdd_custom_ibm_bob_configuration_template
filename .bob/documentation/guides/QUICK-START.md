@@ -202,7 +202,9 @@ automations/run_arch_review.sh --repo <name> \
 automations/run_arch_review.sh --repo <name> \
   --yolo --output json --max-coins 500 --out /tmp/review.json
 ```
+
 See [`automations/README.md`](../../../automations/README.md) for full options and troubleshooting.
+The `automations/` scripts ship with the template repository, not with the extension.
 
 ---
 
@@ -240,7 +242,7 @@ See [`automations/README.md`](../../../automations/README.md) for full options a
 
 ## 📖 Learn More
 
-- **[Skills Documentation](../../skills/README.md)** - Detailed skill information
+- **[Skills Documentation](../../skills/)** - Detailed skill information
 - **[Review Template](architecture-review-template.md)** - Output format
 - **[Usage Guide](architecture-review-guide.md)** - Comprehensive guide
 - **[Main README](../README-ARCHITECTURE-REVIEW.md)** - Full documentation

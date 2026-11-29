@@ -38,6 +38,8 @@ applicable license or ownership statement.
 | `.bob/images/spec-driven-development-overview.png` | `.bob/documentation/diagramms/spec-driven-development-overview.md` | The repository does not contain an editable Draw.io source. Treat the PNG as a maintainer-accepted standalone rendered asset and use the Markdown design definition when regenerating it. |
 | `images/custom_sdd_workflow_in_bob.jpg` | No editable source file present in this repository | Treat the JPEG as a maintainer-accepted standalone workflow visual. Replace or add an editable source if the workflow image is regenerated. |
 | `bob_config_collection/code/images/icon.png`, `icon-color.png` | `bob_config_collection/code/images/icon.svg`, `icon-color.svg` | Regenerate with `npm run icon` in `bob_config_collection/code/` |
+| Shared sections in skills, modes, and `bob_config_collection/templates/SKILL.md` (context efficiency, evidence & confidence) | `bob_config_collection/shared/` (AI-assisted, pending maintainer confirmation) | Regenerate with `npm run shared:apply` in `bob_config_collection/code/` |
+| `.bob/custom_modes.yaml` (overlapping modes), `.bob/skills/`, and the existing `.bob/` support files (guides, diagrams, scripts, docs) | `bob_config_collection/` | Regenerate with `npm run sync:template` in `bob_config_collection/code/` |
 
 ## Maintainer Confirmation Checklist
 

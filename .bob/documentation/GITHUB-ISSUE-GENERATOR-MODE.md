@@ -10,7 +10,7 @@ The **GitHub Issue Generator** mode transforms todo lists and task breakdowns fr
 
 Use either approach explicitly when GitHub issue management is needed. The
 configured MCP package is deprecated; see
-[GITHUB_MCP_SETUP.md](./GITHUB_MCP_SETUP.md) before enabling it.
+[GitHub MCP setup guide](GITHUB_MCP_SETUP.md) before enabling it.
 
 ## Purpose
 
@@ -26,7 +26,7 @@ This mode bridges the gap between planning/review activities and issue tracking 
 ### For GitHub MCP Server (Method 1)
 
 1. **GitHub MCP Server Configured**
-   - See [GITHUB_MCP_SETUP.md](./GITHUB_MCP_SETUP.md) for setup instructions
+   - See [GitHub MCP setup guide](GITHUB_MCP_SETUP.md) for setup instructions
    - GitHub MCP server must be configured in `.bob/mcp.json`
 
 2. **GitHub Personal Access Token**
@@ -89,10 +89,9 @@ Before generating issues, the mode checks decisions only the user can make: the
 target repository, create-now vs. draft-first, label and milestone conventions,
 and the Epic → Feature → Task → Test hierarchy depth. If any of these cannot be
 derived from the provided artifacts, it asks three to five targeted Grill Me
-questions (see
-[`.bob/skills/sdd-sdlc-discovery-gap-analysis/SKILL.md`](../skills/sdd-sdlc-discovery-gap-analysis/SKILL.md))
-and records unanswered points as explicit assumptions in the issue drafts before
-anything is created.
+questions (see `.bob/skills/sdd-sdlc-discovery-gap-analysis/SKILL.md`) and records
+unanswered points as explicit assumptions in the issue drafts before anything
+is created.
 
 ### Method 1: GitHub MCP Server
 
@@ -286,7 +285,7 @@ Each generated issue follows this template:
 1. Check `.bob/mcp.json` for GitHub MCP configuration
 2. Verify `GITHUB_PERSONAL_ACCESS_TOKEN` in `.env` file
 3. Restart VS Code to load environment variables
-4. See [GITHUB_MCP_SETUP.md](./GITHUB_MCP_SETUP.md) for detailed setup
+4. See [GitHub MCP setup guide](GITHUB_MCP_SETUP.md) for detailed setup
 
 ### Authentication Failed
 
@@ -423,10 +422,10 @@ The mode is configured in `.bob/custom_modes.yaml`:
 
 ## Related Documentation
 
-- [GitHub MCP Setup Guide](./GITHUB_MCP_SETUP.md)
+- [GitHub MCP Setup Guide](GITHUB_MCP_SETUP.md)
 - [GitHub Issue-Management Scripts](../scripts/README.md)
-- [Architecture Review Mode](./README-ARCHITECTURE-REVIEW.md)
-- [Spec-Driven Development Mode](./SDD-README.md)
+- [Architecture Review Mode](README-ARCHITECTURE-REVIEW.md)
+- [Spec-Driven Development Mode](SDD-README.md)
 - [Main README](../../README.md)
 
 ## Support

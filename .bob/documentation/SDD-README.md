@@ -274,7 +274,7 @@ SDD mode integrates with all SDLC phases:
 - Risk assessment
 - Resource planning
 
-**Example Prompt**: See [Planning Phase Prompts](./guides/sdd-interactive-guide.md#planning-phase-prompts)
+**Example Prompt**: See [Planning Phase Prompts](guides/sdd-interactive-guide.md#planning-phase-prompts)
 
 ### Requirements Phase
 **Focus**: Detailed requirements gathering and documentation
@@ -285,7 +285,7 @@ SDD mode integrates with all SDLC phases:
 - Requirements prioritization
 - Acceptance criteria definition
 
-**Example Prompt**: See [Requirements Phase Prompts](./guides/sdd-interactive-guide.md#requirements-phase-prompts)
+**Example Prompt**: See [Requirements Phase Prompts](guides/sdd-interactive-guide.md#requirements-phase-prompts)
 
 ### Design Phase
 **Focus**: Architecture and detailed design
@@ -296,7 +296,7 @@ SDD mode integrates with all SDLC phases:
 - Data model design
 - Integration specifications
 
-**Example Prompt**: See [Design Phase Prompts](./guides/sdd-interactive-guide.md#design-phase-prompts)
+**Example Prompt**: See [Design Phase Prompts](guides/sdd-interactive-guide.md#design-phase-prompts)
 
 ### Implementation Phase
 **Focus**: Code development
@@ -306,7 +306,7 @@ SDD mode integrates with all SDLC phases:
 - Error handling specifications
 - Testing approach definition
 
-**Example Prompt**: See [Implementation Phase Prompts](./guides/sdd-interactive-guide.md#implementation-phase-prompts)
+**Example Prompt**: See [Implementation Phase Prompts](guides/sdd-interactive-guide.md#implementation-phase-prompts)
 
 ### AI Integration and Usage
 **Focus**: Govern how AI tools are used across requirements, design,
@@ -335,7 +335,7 @@ Top 10, and NIST SSDF resources used to introduce this SDLC topic.
 - Performance testing specifications
 - Security testing requirements
 
-**Example Prompt**: See [Testing Phase Prompts](./guides/sdd-interactive-guide.md#testing-phase-prompts)
+**Example Prompt**: See [Testing Phase Prompts](guides/sdd-interactive-guide.md#testing-phase-prompts)
 
 ### Deployment Phase
 **Focus**: Production release
@@ -345,7 +345,7 @@ Top 10, and NIST SSDF resources used to introduce this SDLC topic.
 - Monitoring requirements
 - Rollback procedures
 
-**Example Prompt**: See [Deployment Phase Prompts](./guides/sdd-interactive-guide.md#deployment-phase-prompts)
+**Example Prompt**: See [Deployment Phase Prompts](guides/sdd-interactive-guide.md#deployment-phase-prompts)
 
 ### Maintenance Phase
 **Focus**: Bug fixes and enhancements
@@ -355,7 +355,7 @@ Top 10, and NIST SSDF resources used to introduce this SDLC topic.
 - Performance optimization specifications
 - Technical debt documentation
 
-**Example Prompt**: See [Maintenance Phase Prompts](./guides/sdd-interactive-guide.md#maintenance-phase-prompts)
+**Example Prompt**: See [Maintenance Phase Prompts](guides/sdd-interactive-guide.md#maintenance-phase-prompts)
 
 ---
 
@@ -433,13 +433,13 @@ See [Requirements Document Structure](../skills/sdd-requirements-management/SKIL
 ### Prompt Templates
 
 The interactive guide provides templates for:
-- [Feature Implementation](./guides/sdd-interactive-guide.md#template-1-feature-implementation)
-- [Bug Fix](./guides/sdd-interactive-guide.md#template-2-bug-fix)
-- [Architecture Decision](./guides/sdd-interactive-guide.md#template-3-architecture-decision)
+- [Feature Implementation](guides/sdd-interactive-guide.md#template-1-feature-implementation)
+- [Bug Fix](guides/sdd-interactive-guide.md#template-2-bug-fix)
+- [Architecture Decision](guides/sdd-interactive-guide.md#template-3-architecture-decision)
 
 ### Real-World Examples
 
-See [Real-World Examples](./guides/sdd-interactive-guide.md#real-world-examples) for:
+See [Real-World Examples](guides/sdd-interactive-guide.md#real-world-examples) for:
 - Transforming vague prompts into specific ones
 - Adding missing context
 - Complete SDLC phase examples
@@ -450,13 +450,13 @@ See [Real-World Examples](./guides/sdd-interactive-guide.md#real-world-examples)
 
 ### Documentation
 
-- **Main SDD Mode Guide**: [`./guides/spec-driven-development.md`](./guides/spec-driven-development.md)
-- **Requirements Skill**: [`../skills/sdd-requirements-management/SKILL.md`](../skills/sdd-requirements-management/SKILL.md)
-- **SDLC Discovery and Gap Analysis Skill**: [`../skills/sdd-sdlc-discovery-gap-analysis/SKILL.md`](../skills/sdd-sdlc-discovery-gap-analysis/SKILL.md)
-- **Requirements Traceability Skill**: [`../skills/sdd-requirements-traceability/SKILL.md`](../skills/sdd-requirements-traceability/SKILL.md)
-- **Interactive Guide**: [`./guides/sdd-interactive-guide.md`](./guides/sdd-interactive-guide.md)
-- **Skills Overview**: [`../skills/README.md`](../skills/README.md)
-- **Mode Configuration**: [`../custom_modes.yaml`](../custom_modes.yaml)
+- **Main SDD Mode Guide**: [`./guides/spec-driven-development.md`](guides/spec-driven-development.md)
+- **Requirements Skill**: [`.bob/skills/sdd-requirements-management/SKILL.md`](../skills/sdd-requirements-management/SKILL.md)
+- **SDLC Discovery and Gap Analysis Skill**: [`.bob/skills/sdd-sdlc-discovery-gap-analysis/SKILL.md`](../skills/sdd-sdlc-discovery-gap-analysis/SKILL.md)
+- **Requirements Traceability Skill**: [`.bob/skills/sdd-requirements-traceability/SKILL.md`](../skills/sdd-requirements-traceability/SKILL.md)
+- **Interactive Guide**: [`./guides/sdd-interactive-guide.md`](guides/sdd-interactive-guide.md)
+- **Skills Overview**: [Skills folder](../skills/)
+- **Mode Configuration**: [`.bob/custom_modes.yaml`](../custom_modes.yaml)
 
 ### External Resources
 
@@ -601,7 +601,7 @@ To improve SDD mode:
 ## Support
 
 For questions or support:
-- Review the [Interactive Guide](./guides/sdd-interactive-guide.md)
+- Review the [Interactive Guide](guides/sdd-interactive-guide.md)
 - Check [Requirements Management Skill](../skills/sdd-requirements-management/SKILL.md)
 - Consult [External Resources](#external-resources)
 - Engage with the Bob community

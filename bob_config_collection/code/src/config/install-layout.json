@@ -17,6 +17,12 @@
       "label": "Review & SDD",
       "sourcePrefix": "Modes/SDD/",
       "groupRoot": ".bob/",
+      "renames": {
+        "architecture-review-readme.md": ".bob/documentation/README-ARCHITECTURE-REVIEW.md",
+        "sdd-readme.md": ".bob/documentation/SDD-README.md",
+        "github-issue-generator-mode.md": ".bob/documentation/GITHUB-ISSUE-GENERATOR-MODE.md",
+        "github-mcp-setup.md": ".bob/documentation/GITHUB_MCP_SETUP.md"
+      },
       "paths": [
         { "id": "scripts", "label": "GitHub issue scripts", "from": "references/scripts/", "to": ".bob/scripts/" },
         { "id": "mcp", "label": "MCP server configuration (merged into .bob/mcp.json)", "from": "references/mcp/mcp.json", "to": ".bob/mcp.json", "merge": "mcp" },

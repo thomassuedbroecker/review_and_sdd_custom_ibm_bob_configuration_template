@@ -26,15 +26,15 @@ The distributable content is recorded in
 
 | Artifact Group | Repository Location | Provenance |
 | --- | --- | --- |
-| Bob custom modes | `../custom_modes.yaml` | AI-assisted, authored, reviewed, and accepted by Thomas Suedbroecker |
-| Bob skills | `../skills/` | AI-assisted, authored, reviewed, and accepted by Thomas Suedbroecker |
-| Bob documentation | `./` | AI-assisted, maintained by Thomas Suedbroecker |
-| GitHub issue scripts | `../scripts/` | AI-assisted scripts maintained by Thomas Suedbroecker |
-| CLI automation scripts | `../../automations/` | AI-assisted scripts maintained by Thomas Suedbroecker |
-| Agent routing configuration | `../../AGENTS.md` | AI-assisted, authored, reviewed, and accepted by Thomas Suedbroecker |
-| Diagrams and images | `diagramms/`, `../images/` | AI-assisted diagram material accepted by Thomas Suedbroecker |
-| GitHub MCP dependency | `../mcp.json` | Runtime npm dependency documented in `../../THIRD_PARTY_NOTICES.md` |
-| Task-history export hook | `../hooks/`, `../settings.json` | Copied unchanged from the Apache-2.0 [custom IBM Bob intro workshop](https://github.com/thomassuedbroecker/custom-ibm-bob-intro-workshop-template); see `../../CONTENT_PROVENANCE.md` |
+| Bob custom modes | [mode definitions](../custom_modes.yaml) | AI-assisted, authored, reviewed, and accepted by Thomas Suedbroecker |
+| Bob skills | [skills](../skills/) | AI-assisted, authored, reviewed, and accepted by Thomas Suedbroecker |
+| Bob documentation | [guides](guides/), [diagrams](diagramms/), this folder | AI-assisted, maintained by Thomas Suedbroecker |
+| GitHub issue scripts | [scripts](../scripts/) | AI-assisted scripts maintained by Thomas Suedbroecker |
+| CLI automation scripts (template repository only) | [automations](../../automations/) | AI-assisted scripts maintained by Thomas Suedbroecker |
+| Agent routing configuration (template repository only) | [AGENTS.md](../../AGENTS.md) | AI-assisted, authored, reviewed, and accepted by Thomas Suedbroecker |
+| Diagrams and images | [diagrams](diagramms/), [images](../images/) | AI-assisted diagram material accepted by Thomas Suedbroecker |
+| GitHub MCP dependency | [MCP configuration](../mcp.json) | Runtime npm dependency documented in [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) |
+| Task-history export hook | [hook script](../hooks/export-task-history.mjs), [hook registration](../settings.json) | Copied unchanged from the Apache-2.0 [custom IBM Bob intro workshop](https://github.com/thomassuedbroecker/custom-ibm-bob-intro-workshop-template); see [CONTENT_PROVENANCE.md](../../CONTENT_PROVENANCE.md) |
 
 ## Runtime Knowledge Priority
 
@@ -43,10 +43,10 @@ All modes should apply this knowledge priority:
 1. **User intent and active repository evidence**: the user's current request,
    files, code, docs, tests, configuration, and issue context.
 2. **Project-local Bob skills**: files under `../skills/`.
-3. **Project-local documentation**: guides under `./`, `guides/`, `diagramms/`,
-   and their subfolders.
+3. **Project-local documentation**: the installed guides, diagrams, and top-level
+   documentation of this mode group.
 4. **Configured tools and MCP sources**: for example GitHub MCP configured in
-   `../mcp.json`.
+   the workspace MCP configuration (`.bob/mcp.json`).
 5. **Authoritative external sources**: official product docs, standards,
    specifications, and recognized framework documentation.
 6. **General model knowledge**: only when the above sources do not cover the
@@ -60,17 +60,18 @@ standards-based guidance.
 
 | Mode | Local Knowledge Source | External / Conceptual Sources | Notes |
 | --- | --- | --- | --- |
-| Architecture Review (`arch-review`) | `sdd-sdlc-discovery-gap-analysis/SKILL.md`, seven architecture review skills, `README-ARCHITECTURE-REVIEW.md`, architecture review guides, `sdd-mermaid-diagram-readability/SKILL.md` (when authoring or changing Mermaid diagrams) | C4 Model, arc42, ADR practice, OWASP, NIST SSDF, Twelve-Factor App, DDD, SOLID, cloud architecture patterns | Orchestrates local skills. It should classify SDLC phase and review scope before findings. |
-| Spec-Driven Development (`sdd`) | `sdd-sdlc-discovery-gap-analysis/SKILL.md`, `sdd-requirements-management/SKILL.md`, `sdd-requirements-traceability/SKILL.md`, `SDD-README.md`, SDD guides, `sdd-mermaid-diagram-readability/SKILL.md` (when authoring or changing Mermaid diagrams) | IBM Bob docs, IBM spec-driven development article, ISO/IEC/IEEE 29148, IREB CPRE, SWEBOK, BDD, DDD, TDD, NIST AI RMF, NIST Generative AI Profile, OWASP GenAI LLM Top 10 (2026), NIST SSDF | Uses local requirements and traceability skills before implementation prompts or issue preparation. AI Integration and Usage is treated as an SDLC concern when AI tools, models, agents, MCP servers, prompts, or generated-code provenance affect delivery risk. Traceability matrices are limited to GitHub issues, Markdown documents, and code entries. |
+| Architecture Review (`arch-review`) | `sdd-sdlc-discovery-gap-analysis/SKILL.md`, seven architecture review skills, the Architecture Review README, architecture review guides, `sdd-mermaid-diagram-readability/SKILL.md` (when authoring or changing Mermaid diagrams) | C4 Model, arc42, ADR practice, OWASP, NIST SSDF, Twelve-Factor App, DDD, SOLID, cloud architecture patterns | Orchestrates local skills. It should classify SDLC phase and review scope before findings. |
+| Spec-Driven Development (`sdd`) | `sdd-sdlc-discovery-gap-analysis/SKILL.md`, `sdd-requirements-management/SKILL.md`, `sdd-requirements-traceability/SKILL.md`, the SDD README, SDD guides, `sdd-mermaid-diagram-readability/SKILL.md` (when authoring or changing Mermaid diagrams) | IBM Bob docs, IBM spec-driven development article, ISO/IEC/IEEE 29148, IREB CPRE, SWEBOK, BDD, DDD, TDD, NIST AI RMF, NIST Generative AI Profile, OWASP GenAI LLM Top 10 (2026), NIST SSDF | Uses local requirements and traceability skills before implementation prompts or issue preparation. AI Integration and Usage is treated as an SDLC concern when AI tools, models, agents, MCP servers, prompts, or generated-code provenance affect delivery risk. Traceability matrices are limited to GitHub issues, Markdown documents, and code entries. |
 | Security & Threat Modeling (`security-review`) | `sdd-security-threat-modeling/SKILL.md`, `sdd-mermaid-diagram-readability/SKILL.md` (when authoring or changing Mermaid diagrams) | OWASP Top 10 (2025), OWASP ASVS (5.0), OWASP threat modeling guidance, STRIDE, ISO 27001, GDPR, HIPAA, PCI DSS, SOC 2 | Standards are conceptual anchors. Exact compliance requirements must be verified for the target jurisdiction and version. |
 | Scalability & Performance (`scalability-review`) | `sdd-scalability-performance/SKILL.md`, `sdd-mermaid-diagram-readability/SKILL.md` (when authoring or changing Mermaid diagrams) | SRE capacity planning concepts, caching, load balancing, queueing, database performance, autoscaling patterns | Uses engineering patterns and measurable NFRs from the repository context. |
 | Architecture Patterns (`patterns-review`) | `sdd-architecture-patterns/SKILL.md`, `sdd-mermaid-diagram-readability/SKILL.md` (when authoring or changing Mermaid diagrams) | DDD, CQRS, Event Sourcing, SOLID, GoF patterns, enterprise integration patterns, API design practices, hexagonal and clean architecture | Evaluates fit, not pattern adoption for its own sake. |
 | Maintainability & Technical Debt (`maintainability-review`) | `sdd-maintainability-technical-debt/SKILL.md`, `sdd-mermaid-diagram-readability/SKILL.md` (when authoring or changing Mermaid diagrams) | Maintainability metrics, refactoring practice, code complexity, testability, modularity, technical-debt management | Findings should be evidence-based from code and docs. |
-| Documentation Review (`documentation-review`) | `sdd-documentation-review/SKILL.md`, `sdd-mermaid-diagram-readability/SKILL.md` (diagram deep-dive), `LICENSE_DOCUMENTATION.md`, `THIRD_PARTY_NOTICES.md`, `CONTENT_PROVENANCE.md`, `RESOURCE_LICENSES.md`, this knowledge-source map | ADRs, C4 Model, UML, OpenAPI, AsyncAPI, runbooks, documentation-as-code practice, SPDX, CycloneDX, GitHub dependency graph/SBOM, npm registry metadata, PyPI metadata | Reviews completeness, currency, usability, license notice coverage, and content-provenance evidence for project documentation. |
+| Documentation Review (`documentation-review`) | `sdd-documentation-review/SKILL.md`, `LICENSE_DOCUMENTATION.md`, `THIRD_PARTY_NOTICES.md`, `CONTENT_PROVENANCE.md`, `RESOURCE_LICENSES.md`, this knowledge-source map, `sdd-mermaid-diagram-readability/SKILL.md` (diagram deep-dive) | ADRs, C4 Model, UML, OpenAPI, AsyncAPI, runbooks, documentation-as-code practice, SPDX, CycloneDX, GitHub dependency graph/SBOM, npm registry metadata, PyPI metadata | Reviews completeness, currency, usability, license notice coverage, and content-provenance evidence for project documentation. |
 | 12-Factor Compliance (`twelve-factor-review`) | `sdd-twelve-factor-compliance/SKILL.md`, `sdd-mermaid-diagram-readability/SKILL.md` (when authoring or changing Mermaid diagrams) | The Twelve-Factor App methodology, cloud-native configuration and operational practices | Applies the twelve factors as a cloud-readiness checklist. |
 | Business Alignment (`business-alignment-review`) | `sdd-business-alignment/SKILL.md`, `sdd-mermaid-diagram-readability/SKILL.md` (when authoring or changing Mermaid diagrams) | Business capability mapping, ISO/IEC 25010:2023 quality attributes, stakeholder analysis, ROI/TCO, value and risk analysis | Connects technical choices to stakeholder outcomes and business constraints. |
-| Configuration Gap Detector (`config-gap-detector`) | `custom_modes.yaml`, skill inventory, configuration-gap workflow, this knowledge-source map, `RESOURCE_LICENSES.md` when new sources are proposed, `sdd-mermaid-diagram-readability/SKILL.md` (when authoring or changing Mermaid diagrams) | Official docs, standards bodies, framework docs, product docs, vendor docs | Researches missing modes, skills, or resources before proposing additions, including evidence-resource and license-boundary updates for new mode or skill sources. |
+| Configuration Gap Detector (`config-gap-detector`) | mode definitions (`.bob/custom_modes.yaml`), skill inventory, configuration-gap workflow, this knowledge-source map, the resource license map when new sources are proposed, `sdd-mermaid-diagram-readability/SKILL.md` (when authoring or changing Mermaid diagrams) | Official docs, standards bodies, framework docs, product docs, vendor docs | Researches missing modes, skills, or resources before proposing additions, including evidence-resource and license-boundary updates for new mode or skill sources. |
 | GitHub Issue Generator (`github-issue-generator`) | `sdd-github-issue-traceability/SKILL.md`, `sdd-requirements-management/SKILL.md`, `sdd-requirements-traceability/SKILL.md`, `../scripts/README.md`, GitHub issue scripts | GitHub issue and label conventions, GitHub REST API, GitHub MCP documentation, SDLC traceability practice | Uses Python scripts for batch workflows and legacy MCP for optional interactive use. GitHub issues are the only supported work-item traceability carrier. |
+| License Impact Analysis (`license-impact-analysis`) | `references/impact-reference.md`, `references/ai-generated-code-reference.md`, `references/jurisdiction-impact-reference.md`, `resource-licenses.md`, `license-impact-analysis-mode.md` | SPDX, CycloneDX, GitHub dependency graph/SBOM export and dependency review, OSI Open Source AI Definition, statutes, official government guidance, court decisions, WIPO Lex | Assesses repository license posture, provenance, jurisdiction-specific impact, penalties/remedies, and repository health score as evidence-first compliance triage, not legal advice. |
 
 ## Skill Knowledge Map
 
@@ -166,7 +167,7 @@ or source-evidence files change.
 | Repository-local evidence | `LICENSE`, `LICENSE_DOCUMENTATION.md`, `THIRD_PARTY_NOTICES.md`, `CONTENT_PROVENANCE.md`, `.bob/documentation/RESOURCE_LICENSES.md`, this file | Defines the current repository license scope, dependency notices, artifact provenance, and mode/skill source boundaries. |
 | Supply-chain evidence standards | SPDX specifications, CycloneDX specifications, GitHub dependency graph SBOM export | Provides evidence models for SBOM, license-expression, dependency, and release-readiness checks. |
 | Package registry evidence | npm registry/package metadata, PyPI project metadata | Provides direct runtime package version, license, and deprecation evidence for packages referenced by Bob scripts and MCP configuration. |
-| Bob configuration evidence | `.bob/custom_modes.yaml`, `.bob/skills/README.md`, individual `.bob/skills/*/SKILL.md`, quick-start guides, root README | Keeps user-facing mode and skill behavior synchronized with license/provenance review capabilities. |
+| Bob configuration evidence | Mode definitions (`.bob/custom_modes.yaml`), `.bob/skills/sdd-*/SKILL.md`, `.bob/skills/sdd-*/README.md`, quick-start guides, root README | Keeps user-facing mode and skill behavior synchronized with license/provenance review capabilities. |
 
 ## Source Trust and Maintenance Rules
 
@@ -216,7 +217,7 @@ required attribution or notices.
 
 When adding or changing a mode or skill:
 
-1. Add or update the artifact in `../custom_modes.yaml` or `../skills/`.
+1. Add or update the artifact in `.bob/custom_modes.yaml` or `.bob/skills/sdd-*/`.
 2. Record artifact provenance in `../../CONTENT_PROVENANCE.md` when the
    provenance category changes.
 3. Add a row in the Mode Knowledge Map or Skill Knowledge Map.

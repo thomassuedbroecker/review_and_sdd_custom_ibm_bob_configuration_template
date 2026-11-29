@@ -6,17 +6,19 @@ issue generation.
 
 ## 📋 Overview
 
-This `.bob` configuration provides:
+This configuration provides:
 
-- **12 Custom Modes**
+- **12 Custom Modes** (the template's out-of-the-box `.bob/` ships the first 11;
+  the license impact analysis mode is installed on demand with the extension)
   - 1 orchestrator review mode
   - 7 focused review modes
   - 1 specification-driven development mode
   - 1 configuration gap detection mode
   - 1 GitHub issue generator mode
   - 1 license impact analysis mode
-- **12 Reusable Skills**
+- **13 Reusable Skills**
   - 7 architecture review skills
+  - 1 Mermaid diagram readability skill
   - 1 SDLC discovery and gap-analysis skill
   - 1 requirements management skill
   - 1 requirements traceability analysis skill
@@ -234,6 +236,13 @@ Generates an AI Regulatory Compliance Provenance document (EU AI Act, GDPR)
 describing how an application was built with an AI coding assistant. Requires a
 `task-history/` folder of exported session files.
 
+### 13. 🧩 Mermaid Diagram Readability
+**File**: `SKILLS/sdd-mermaid-diagram-readability/SKILL.md`
+
+Reviews and improves the readability of Mermaid diagrams in Markdown (diagram
+type fit, complexity, labels, accessibility). Used by Documentation Review and
+read by every mode before it writes or changes a Mermaid diagram.
+
 ## 💡 Usage Examples
 
 ### Example 1: Complete Architecture Review
@@ -322,7 +331,7 @@ repos/shop-api/task-handoff.md."*
 ## 🔧 Customization
 
 ### 1. Modify Existing Skills
-Edit files in `../../skills/` to:
+Edit the skill files (`SKILLS/<skill>/SKILL.md`) to:
 - Add organization-specific requirements
 - Include custom compliance checks
 - Reference internal standards
@@ -332,7 +341,7 @@ Edit files in `../../skills/` to:
 Copy an existing skill and customize it for your domain.
 
 ### 3. Add New Modes
-Update the relevant `Modes/SDD/*-mode.yaml` file when a new role, workflow, or behavior style is needed.
+Update the mode definitions (`Modes/SDD/*-mode.yaml`) when a new role, workflow, or behavior style is needed.
 
 ## 📖 Documentation
 
@@ -341,7 +350,7 @@ Update the relevant `Modes/SDD/*-mode.yaml` file when a new role, workflow, or b
 - **[Architecture Review Quick Start](./references/guides/QUICK-START.md)** - Review-oriented quick start
 - **[Architecture Review Guide](./references/guides/architecture-review-guide.md)** - Detailed review guidance
 - **[SDD Guide](sdd-readme.md)** - Spec-driven development documentation
-- **[GitHub Issue Generator Guide](GITHUB-ISSUE-GENERATOR-MODE.md)** - GitHub issue workflow
+- **[GitHub Issue Generator Guide](github-issue-generator-mode.md)** - GitHub issue workflow
 
 ## 🆘 Support
 
@@ -384,4 +393,4 @@ For questions or issues:
 **Modes**: 11
 **Skills**: 11
 
-For the latest updates, check `Modes/SDD/*-mode.yaml` and the references directory regularly.
+For the latest updates, check `Modes/SDD/*-mode.yaml` and the documentation regularly.

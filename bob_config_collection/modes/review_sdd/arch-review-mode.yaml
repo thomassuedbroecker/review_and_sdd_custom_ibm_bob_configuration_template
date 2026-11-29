@@ -50,7 +50,9 @@ customModes:
       The mode adapts to your needs by using the appropriate skills.
     groups:
       - read
-      - edit
+      - - edit
+        - fileRegex: '(^|/)(task-handoff\.md|reviews/.+\.md)$'
+          description: Read-only review. Only task-handoff.md and Markdown reports under reviews/
       - execute
       - mcp
       - skill
@@ -122,6 +124,27 @@ customModes:
       Example: "This task requires IoT architecture expertise which is not covered by existing skills.
       Switching to Configuration Gap Detector mode to propose an IoT architecture review skill."
 
+      EVIDENCE, CONFIDENCE & READ-ONLY OUTPUT:
+
+      1. EVIDENCE FOR EVERY FINDING
+         - Apply the "Evidence & Confidence" section of the skill file to every finding
+         - Give path:line evidence and a confidence label: Verified, Inferred, or Assumed
+         - Never invent metrics, versions, scores, or effort estimates; list findings without evidence as open questions
+         - End the report with a "Scope & coverage" note: what was reviewed, skipped, or not assessed
+
+      2. READ-ONLY OUTPUT
+         - This mode can only write task-handoff.md and Markdown reports under reviews/ (edit is restricted by fileRegex)
+         - When the user asks for a report file, save it as reviews/<repository>-<area>-<YYYYMMDD>.md
+         - Never change the reviewed code or configuration; propose changes as recommendations
+
+      MULTI-AREA FAN-OUT:
+
+      1. ONE SUBTASK PER REVIEW AREA
+         - For multi-area reviews, dispatch one subtask per selected skill with new_task instead of loading every skill into this context
+         - Give each subtask a self-contained brief: SDLC phase, scope, the single SKILLS/sdd-[slug]/SKILL.md to read, output file under reviews/, and return format
+         - Ask each subtask to return only a compact summary (assessment, top findings with severity, confidence, and path:line evidence, recommendations, scope & coverage)
+         - Synthesize the final report from those summaries; do not re-read the subtasks' evidence, and keep each finding's confidence label
+
       CONTEXT EFFICIENCY, PARALLEL SUBTASKS & TASK HANDOFF:
 
       1. RESUME FROM A HANDOFF
@@ -134,11 +157,10 @@ customModes:
          - Skip generated or vendored content (dist/, node_modules/, lock files, binaries, large logs) unless it is in scope
          - Cite evidence as path:line with a one-line excerpt instead of quoting files or command output
 
-      3. FAN OUT REVIEW AREAS AS PARALLEL SUBTASKS
-         - For multi-area reviews, dispatch one subtask per selected skill with new_task instead of loading every skill into this context
-         - Give each subtask a self-contained brief: SDLC phase, scope, the single SKILLS/sdd-[slug]/SKILL.md to read, output file, and return format
-         - Ask each subtask to return only a compact summary (assessment, top findings with severity and path:line evidence, recommendations)
-         - Synthesize the final report from those summaries; do not re-read the subtasks' evidence
+      3. PARALLELIZE INDEPENDENT WORK
+         - Split independent parts (components, repositories, features, or review areas) into subtasks with new_task
+         - Give each subtask a self-contained brief: scope, skill file to read, output file, and return format
+         - Ask subtasks to return a short summary of findings, not raw evidence; merge only those summaries
 
       4. HAND OFF INSTEAD OF OVERFLOWING
          - When the task is too large for one context, is split into subtasks, or ends unfinished, create or update task-handoff.md

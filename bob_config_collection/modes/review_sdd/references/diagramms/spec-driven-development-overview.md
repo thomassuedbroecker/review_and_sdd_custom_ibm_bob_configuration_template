@@ -92,7 +92,7 @@ Spec-Driven Development mode in [`Modes/SDD/*-mode.yaml`](../../):
 
 The diagram should include the main documentation assets around the mode:
 
-1. [`documentation/sdd-readme.md`](../../sdd-readme.md)
+1. [SDD README](../../sdd-readme.md)
    - Comprehensive documentation hub
    - End-to-end workflows
    - Best practices and resource references
@@ -115,7 +115,7 @@ The diagram should include the main documentation assets around the mode:
 ### Downstream Integration
 
 The diagram should also show where SDD hands work off to other modes, based
-on guidance in [`documentation/sdd-readme.md`](../../sdd-readme.md):
+on guidance in [SDD README](../../sdd-readme.md):
 
 - **Architecture Review**
   - Validates technical decisions and specifications
@@ -158,7 +158,7 @@ A compact workflow section in the diagram should show:
 6. Implementation handoff to Code mode
 
 This reflects the workflows documented in
-[`documentation/sdd-readme.md`](../../sdd-readme.md) and the phased process in
+[SDD README](../../sdd-readme.md) and the phased process in
 [`documentation/guides/spec-driven-development.md`](../guides/spec-driven-development.md).
 
 ## Maintenance Notes
@@ -177,7 +177,7 @@ When updating the SDD ecosystem:
 - Discovery Skill (Grill Me): [`SKILLS/sdd-sdlc-discovery-gap-analysis/SKILL.md`](../../../../skills/sdd-sdlc-discovery-gap-analysis/SKILL.md)
 - Requirements Skill: [`SKILLS/sdd-requirements-management/SKILL.md`](../../../../skills/sdd-requirements-management/SKILL.md)
 - Traceability Skill: [`SKILLS/sdd-requirements-traceability/SKILL.md`](../../../../skills/sdd-requirements-traceability/SKILL.md)
-- Guide: [`documentation/sdd-readme.md`](../../sdd-readme.md)
+- Guide: [SDD README](../../sdd-readme.md)
 - Quick Start: [`documentation/guides/SDD-QUICK-START.md`](../guides/SDD-QUICK-START.md)
 - Summary: [`documentation/guides/SDD-SUMMARY.md`](../guides/SDD-SUMMARY.md)
 - Interactive Guide: [`documentation/guides/sdd-interactive-guide.md`](../guides/sdd-interactive-guide.md)

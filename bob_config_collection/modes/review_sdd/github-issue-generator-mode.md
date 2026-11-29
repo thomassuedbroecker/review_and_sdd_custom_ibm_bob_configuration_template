@@ -10,7 +10,7 @@ The **GitHub Issue Generator** mode transforms todo lists and task breakdowns fr
 
 Use either approach explicitly when GitHub issue management is needed. The
 configured MCP package is deprecated; see
-[github-mcp-setup.md](./github-mcp-setup.md) before enabling it.
+[GitHub MCP setup guide](./github-mcp-setup.md) before enabling it.
 
 ## Purpose
 
@@ -26,7 +26,7 @@ This mode bridges the gap between planning/review activities and issue tracking 
 ### For GitHub MCP Server (Method 1)
 
 1. **GitHub MCP Server Configured**
-   - See [github-mcp-setup.md](./github-mcp-setup.md) for setup instructions
+   - See [GitHub MCP setup guide](./github-mcp-setup.md) for setup instructions
    - GitHub MCP server must be configured in `.bob/mcp.json`
 
 2. **GitHub Personal Access Token**
@@ -285,7 +285,7 @@ Each generated issue follows this template:
 1. Check `.bob/mcp.json` for GitHub MCP configuration
 2. Verify `GITHUB_PERSONAL_ACCESS_TOKEN` in `.env` file
 3. Restart VS Code to load environment variables
-4. See [github-mcp-setup.md](./github-mcp-setup.md) for detailed setup
+4. See [GitHub MCP setup guide](./github-mcp-setup.md) for detailed setup
 
 ### Authentication Failed
 

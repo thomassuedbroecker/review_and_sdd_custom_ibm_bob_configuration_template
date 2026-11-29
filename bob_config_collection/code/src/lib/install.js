@@ -14,6 +14,7 @@ const path = require('path');
 
 function mapGroupPath(rest, group) {
   if (rest === '') return group.groupRoot;
+  if (group.renames && group.renames[rest]) return group.renames[rest];
   const entry = [...group.paths]
     .sort((a, b) => b.from.length - a.from.length)
     .find((p) => rest.startsWith(p.from));
@@ -26,10 +27,72 @@ function rewritePaths(text, layout, groupId) {
   let out = text.split(layout.skills.sourcePrefix).join(layout.skills.target);
   const group = layout.groups[groupId];
   if (group) {
-    const re = new RegExp(`${group.sourcePrefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([A-Za-z0-9_./-]*)`, 'g');
-    out = out.replace(re, (_, rest) => mapGroupPath(rest, group));
+    const re = new RegExp(`${group.sourcePrefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([A-Za-z0-9_./*-]*)`, 'g');
+    out = out.replace(re, (_, rest) => (isModeFile(rest) ? layout.modesFile : mapGroupPath(rest, group)));
   }
   return out;
+}
+
+// A top-level mode definition of a group (or the "*-mode.yaml" wildcard);
+// installed modes all live in the workspace's single modes file.
+function isModeFile(rest) {
+  return !rest.includes('/') && rest.endsWith('-mode.yaml');
+}
+
+// --- Markdown link rewriting ----------------------------------------------------
+
+// Inline Markdown links and images: [text](target "title") / ![alt](target).
+const MD_LINK = /(\]\()([^)\s]+)((?:\s+"[^"]*")?\))/g;
+
+// Maps a collection-relative POSIX path (directories end with "/") to the path
+// it gets in a Bob workspace. A group folder maps to the modes file. Paths
+// outside the collection ("../README.md") keep their position relative to the
+// workspace root, which matches the template, where the collection is a direct
+// child of the workspace root.
+function workspacePathFor(catalog, rel) {
+  const { skills, hooks } = catalog.layout;
+  if (rel.startsWith('../')) return rel.slice(3);
+  if (rel.startsWith(`${skills.collectionDir}/`)) return skills.target + rel.slice(skills.collectionDir.length + 1);
+  if (rel.startsWith(`${hooks.collectionDir}/`)) {
+    const rest = rel.slice(hooks.collectionDir.length + 1);
+    return rest === 'hooks.json' ? hooks.settingsFile : hooks.target + rest;
+  }
+  for (const group of catalog.groups) {
+    const prefix = `modes/${group.id}/`;
+    if (!rel.startsWith(prefix)) continue;
+    const rest = rel.slice(prefix.length);
+    return rest === '' || isModeFile(rest) ? catalog.layout.modesFile : mapGroupPath(rest, group.layout);
+  }
+  return undefined;
+}
+
+// Rewrites relative links in a Markdown support file so they still resolve
+// after the file moves from <sourceRel> (collection-relative) to <destRel>
+// (workspace-relative). Absolute URLs, anchors, and unmapped targets stay as-is.
+function rewriteMarkdownLinks(text, catalog, sourceRel, destRel) {
+  const srcDir = path.posix.dirname(sourceRel);
+  const destDir = path.posix.dirname(destRel);
+  return text.replace(MD_LINK, (all, open, target, close) => {
+    if (/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(target)) return all;
+    const hashAt = target.indexOf('#');
+    const file = hashAt === -1 ? target : target.slice(0, hashAt);
+    const hash = hashAt === -1 ? '' : target.slice(hashAt);
+    if (!file) return all;
+    let resolved = path.posix.normalize(path.posix.join(srcDir, file));
+    if (!resolved.endsWith('/') && fs.existsSync(path.join(catalog.collectionDir, resolved))
+      && fs.statSync(path.join(catalog.collectionDir, resolved)).isDirectory()) resolved += '/';
+    const mapped = workspacePathFor(catalog, resolved);
+    if (mapped === undefined) return all;
+    let rel = path.posix.relative(destDir, mapped.replace(/\/$/, '')) || '.';
+    if (mapped.endsWith('/')) rel += '/';
+    return `${open}${rel}${hash}${close}`;
+  });
+}
+
+// Markdown support file as installed: SKILLS/ and group prefixes in the text
+// become workspace paths, and relative links are re-pointed.
+function installMarkdown(text, catalog, groupId, sourceRel, destRel) {
+  return rewriteMarkdownLinks(rewritePaths(text, catalog.layout, groupId), catalog, sourceRel, destRel);
 }
 
 // --- custom_modes.yaml upsert -------------------------------------------------
@@ -253,6 +316,10 @@ function planSupport(catalog, targetRoot, groupId, entryIds) {
         const current = readIfExists(path.join(targetRoot, dest));
         return withStatus(targetRoot, dest, mergeMcp(current && current.toString('utf8'), source.toString('utf8')), `${entry.label}`);
       }
+      if (file.endsWith('.md')) {
+        const text = installMarkdown(source.toString('utf8'), catalog, groupId, `modes/${groupId}/${file}`, dest);
+        return withStatus(targetRoot, dest, text, entry.label);
+      }
       return withStatus(targetRoot, dest, source, entry.label);
     }));
 }
@@ -277,6 +344,8 @@ function applyPlan(targetRoot, plan) {
 
 module.exports = {
   rewritePaths,
+  rewriteMarkdownLinks,
+  workspacePathFor,
   mapGroupPath,
   splitModes,
   upsertModes,

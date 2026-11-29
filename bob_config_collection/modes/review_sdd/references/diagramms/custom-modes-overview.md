@@ -15,7 +15,7 @@ The diagram provides a comprehensive visual representation of:
 
 ## Target Audience
 
-**Primary Users:** AI Engineers and Architects who run reviews with these modes, and maintainers of the [`Modes/SDD/*-mode.yaml`](../../) files. A *mode* is a configured Bob persona (role, instructions, tool groups); a *skill* is the reusable methodology file a mode reads before producing findings.
+**Primary Users:** AI Engineers and Architects who run reviews with these modes, and maintainers of the mode definitions in [`Modes/SDD/*-mode.yaml`](../../). A *mode* is a configured Bob persona (role, instructions, tool groups); a *skill* is the reusable methodology file a mode reads before producing findings.
 
 **Use Cases:**
 - Understanding the architecture-review mode subset

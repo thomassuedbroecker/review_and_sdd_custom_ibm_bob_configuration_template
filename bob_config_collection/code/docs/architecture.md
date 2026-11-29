@@ -120,8 +120,22 @@ the folded (`>-`) blocks of other modes stay exactly as they are:
 - **Leading side:** `bob_config_collection/`.
 - **Scope (default):** modes that exist in both places, plus every skill those
   modes reference and every collection hook whose script already exists in
-  `.bob/hooks/` (including its registration in `.bob/settings.json`). Modes
-  that exist only in `.bob/` are not touched.
+  `.bob/hooks/` (including its registration in `.bob/settings.json`), plus
+  every support file (guides, diagrams, images, scripts, docs) whose
+  destination already exists. Modes that exist only in `.bob/` are not touched.
+- **Markdown support files** are installed with `install.installMarkdown`:
+  `SKILLS/…` and `Modes/SDD/…` paths in the text become workspace paths
+  (`Modes/SDD/*-mode.yaml` → `.bob/custom_modes.yaml`), and relative links are
+  resolved in the collection, mapped through the layout, and re-relativized
+  from the destination. A link to the group folder maps to the modes file;
+  links outside the collection keep their position relative to the workspace
+  root. The group layout's optional `renames` map gives single files a
+  different destination name (for example `sdd-readme.md` →
+  `.bob/documentation/SDD-README.md`).
+- **Shared blocks:** sections repeated across skills and modes are generated
+  from `bob_config_collection/shared/` by `src/tools/shared-blocks.js`
+  (`npm run shared:apply`, `npm run shared:check`). `sync:template` runs the
+  generator first; `test/shared-blocks.test.js` fails on drift.
 - **Enforcement:** `test/template-sync.test.js` and `npm run sync:check` fail
   while `.bob/` differs from the collection.
 

@@ -308,7 +308,9 @@ The skill reads them in two passes:
 
 Entries can be created **automatically** (once enabled) by the lifecycle hook
 [`.bob/hooks/export-task-history.mjs`](../../hooks/export-task-history.mjs), registered on the
-Bob `Stop` event in [`.bob/settings.json`](../../settings.json).
+Bob `Stop` event in `.bob/settings.json` (in the collection, the registration is
+declared in `bob_config_collection/hooks/hooks.json` and merged into
+`.bob/settings.json` on install).
 
 | Step | How |
 |---|---|

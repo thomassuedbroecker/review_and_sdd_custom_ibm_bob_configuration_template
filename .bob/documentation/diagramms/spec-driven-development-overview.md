@@ -70,7 +70,7 @@ Spec-Driven Development mode in [`.bob/custom_modes.yaml`](../../custom_modes.ya
 ### Supporting Skills
 
 **SDLC Discovery & Gap Analysis Skill (Grill Me)**
-- Implemented in [`skills/sdd-sdlc-discovery-gap-analysis/SKILL.md`](../../skills/sdd-sdlc-discovery-gap-analysis/SKILL.md)
+- Implemented in [`.bob/skills/sdd-sdlc-discovery-gap-analysis/SKILL.md`](../../skills/sdd-sdlc-discovery-gap-analysis/SKILL.md)
 - Consulted first whenever the intent, SDLC phase, source artifacts, or
   expected output format are unclear
 - Supplies the Grill Me back-questioning pattern: three to five targeted
@@ -78,13 +78,13 @@ Spec-Driven Development mode in [`.bob/custom_modes.yaml`](../../custom_modes.ya
   unanswered points recorded as explicit assumptions
 
 **Requirements Management Skill**
-- Implemented in [`skills/sdd-requirements-management/SKILL.md`](../../skills/sdd-requirements-management/SKILL.md)
+- Implemented in [`.bob/skills/sdd-requirements-management/SKILL.md`](../../skills/sdd-requirements-management/SKILL.md)
 - Provides deeper requirements engineering guidance
 - Covers elicitation, prioritization, traceability, validation, and change management
 - Acts as the specialist skill underpinning the SDD mode
 
 **Requirements Traceability Skill**
-- Implemented in [`skills/sdd-requirements-traceability/SKILL.md`](../../skills/sdd-requirements-traceability/SKILL.md)
+- Implemented in [`.bob/skills/sdd-requirements-traceability/SKILL.md`](../../skills/sdd-requirements-traceability/SKILL.md)
 - Adds forward, backward, and bidirectional traceability analysis and matrices
 - Keeps requirements linked to GitHub issues, Markdown documents, and code
 
@@ -92,7 +92,7 @@ Spec-Driven Development mode in [`.bob/custom_modes.yaml`](../../custom_modes.ya
 
 The diagram should include the main documentation assets around the mode:
 
-1. [`documentation/SDD-README.md`](../SDD-README.md)
+1. [SDD README](../SDD-README.md)
    - Comprehensive documentation hub
    - End-to-end workflows
    - Best practices and resource references
@@ -115,7 +115,7 @@ The diagram should include the main documentation assets around the mode:
 ### Downstream Integration
 
 The diagram should also show where SDD hands work off to other modes, based
-on guidance in [`documentation/SDD-README.md`](../SDD-README.md):
+on guidance in [SDD README](../SDD-README.md):
 
 - **Architecture Review**
   - Validates technical decisions and specifications
@@ -158,7 +158,7 @@ A compact workflow section in the diagram should show:
 6. Implementation handoff to Code mode
 
 This reflects the workflows documented in
-[`documentation/SDD-README.md`](../SDD-README.md) and the phased process in
+[SDD README](../SDD-README.md) and the phased process in
 [`documentation/guides/spec-driven-development.md`](../guides/spec-driven-development.md).
 
 ## Maintenance Notes
@@ -174,10 +174,10 @@ When updating the SDD ecosystem:
 ## Related Files
 
 - Main Mode: [`.bob/custom_modes.yaml`](../../custom_modes.yaml)
-- Discovery Skill (Grill Me): [`skills/sdd-sdlc-discovery-gap-analysis/SKILL.md`](../../skills/sdd-sdlc-discovery-gap-analysis/SKILL.md)
-- Requirements Skill: [`skills/sdd-requirements-management/SKILL.md`](../../skills/sdd-requirements-management/SKILL.md)
-- Traceability Skill: [`skills/sdd-requirements-traceability/SKILL.md`](../../skills/sdd-requirements-traceability/SKILL.md)
-- Guide: [`documentation/SDD-README.md`](../SDD-README.md)
+- Discovery Skill (Grill Me): [`.bob/skills/sdd-sdlc-discovery-gap-analysis/SKILL.md`](../../skills/sdd-sdlc-discovery-gap-analysis/SKILL.md)
+- Requirements Skill: [`.bob/skills/sdd-requirements-management/SKILL.md`](../../skills/sdd-requirements-management/SKILL.md)
+- Traceability Skill: [`.bob/skills/sdd-requirements-traceability/SKILL.md`](../../skills/sdd-requirements-traceability/SKILL.md)
+- Guide: [SDD README](../SDD-README.md)
 - Quick Start: [`documentation/guides/SDD-QUICK-START.md`](../guides/SDD-QUICK-START.md)
 - Summary: [`documentation/guides/SDD-SUMMARY.md`](../guides/SDD-SUMMARY.md)
 - Interactive Guide: [`documentation/guides/sdd-interactive-guide.md`](../guides/sdd-interactive-guide.md)

@@ -23,7 +23,10 @@ This guide provides comprehensive documentation for the custom modes configured 
 
 ## Custom Modes Overview
 
-This project includes **11 custom modes** organized into five categories:
+The collection defines **12 custom modes** in six categories. The template's
+out-of-the-box `.bob/custom_modes.yaml` ships the first **11** (categories 1–5);
+the License Impact Analysis mode (category 6) is installed on demand with the
+Bob Config Importer extension.
 
 ### 1. Comprehensive Review Mode
 - **🏛️ Architecture Review** - Orchestrates comprehensive reviews using 7 specialized review skills plus SDLC discovery when scope is unclear
@@ -45,6 +48,9 @@ This project includes **11 custom modes** organized into five categories:
 
 ### 5. GitHub Issue Management Mode
 - **📋 GitHub Issue Generator** - Converts todo lists, review findings, and requirements into structured GitHub issues
+
+### 6. License Compliance Mode
+- **🔍 License Impact Analysis** - Assesses license posture, dependency and SBOM evidence, AI-generated code provenance, jurisdiction-specific impact, and repository health score (not legal advice)
 
 ---
 
@@ -764,6 +770,6 @@ This custom modes configuration provides a **robust, modular framework** for arc
 **Document Version**: 1.1
 **Created**: 2026-04-13  
 **Last Updated**: 2026-05-31
-**Modes Documented**: 11
-**Skills Referenced**: 11
+**Modes Documented**: 12 (11 in the template's `.bob/`)
+**Skills Referenced**: 13
 **Trusted AI Alignment**: ⭐⭐⭐⭐☆ (4/5, self-assessed, not a measured score)

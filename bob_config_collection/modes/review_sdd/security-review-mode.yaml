@@ -41,7 +41,9 @@ customModes:
       or when security is the primary concern in an architecture review.
     groups:
       - read
-      - edit
+      - - edit
+        - fileRegex: '(^|/)(task-handoff\.md|reviews/.+\.md)$'
+          description: Read-only review. Only task-handoff.md and Markdown reports under reviews/
       - execute
       - mcp
       - skill
@@ -84,6 +86,19 @@ customModes:
       If the security review requires specialized knowledge not covered by existing capabilities
       (e.g., quantum-resistant cryptography, zero-trust architecture, blockchain security),
       switch to "config-gap-detector" mode to propose additional security skills or capabilities.
+
+      EVIDENCE, CONFIDENCE & READ-ONLY OUTPUT:
+
+      1. EVIDENCE FOR EVERY FINDING
+         - Apply the "Evidence & Confidence" section of the skill file to every finding
+         - Give path:line evidence and a confidence label: Verified, Inferred, or Assumed
+         - Never invent metrics, versions, scores, or effort estimates; list findings without evidence as open questions
+         - End the report with a "Scope & coverage" note: what was reviewed, skipped, or not assessed
+
+      2. READ-ONLY OUTPUT
+         - This mode can only write task-handoff.md and Markdown reports under reviews/ (edit is restricted by fileRegex)
+         - When the user asks for a report file, save it as reviews/<repository>-<area>-<YYYYMMDD>.md
+         - Never change the reviewed code or configuration; propose changes as recommendations
 
       CONTEXT EFFICIENCY, PARALLEL SUBTASKS & TASK HANDOFF:
 

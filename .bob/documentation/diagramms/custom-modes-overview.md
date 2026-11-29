@@ -15,7 +15,7 @@ The diagram provides a comprehensive visual representation of:
 
 ## Target Audience
 
-**Primary Users:** AI Engineers and Architects who run reviews with these modes, and maintainers of the [`.bob/custom_modes.yaml`](../../custom_modes.yaml) file. A *mode* is a configured Bob persona (role, instructions, tool groups); a *skill* is the reusable methodology file a mode reads before producing findings.
+**Primary Users:** AI Engineers and Architects who run reviews with these modes, and maintainers of the mode definitions in [`.bob/custom_modes.yaml`](../../custom_modes.yaml). A *mode* is a configured Bob persona (role, instructions, tool groups); a *skill* is the reusable methodology file a mode reads before producing findings.
 
 **Use Cases:**
 - Understanding the architecture-review mode subset
@@ -81,7 +81,7 @@ The diagram shows 7 specialized modes, each focusing on a specific aspect:
 ### Review Skills
 
 The architecture-review subset uses these skills from the
-[`.bob/skills/`](../../skills/README.md) directory:
+[`.bob/skills/`](../../skills/) directory:
 
 1. [`sdd-sdlc-discovery-gap-analysis/SKILL.md`](../../skills/sdd-sdlc-discovery-gap-analysis/SKILL.md)
 2. [`sdd-business-alignment/SKILL.md`](../../skills/sdd-business-alignment/SKILL.md)
@@ -153,6 +153,6 @@ When updating [`.bob/custom_modes.yaml`](../../custom_modes.yaml):
 ## Related Files
 
 - Configuration: [`.bob/custom_modes.yaml`](../../custom_modes.yaml)
-- Skills Directory: [`.bob/skills/`](../../skills/README.md)
+- Skills Directory: [`.bob/skills/`](../../skills/)
 - Architecture Review Guide: [`documentation/guides/architecture-review-guide.md`](../guides/architecture-review-guide.md)
 - System Diagram: [`architecture-review-system.drawio`](architecture-review-system.drawio)

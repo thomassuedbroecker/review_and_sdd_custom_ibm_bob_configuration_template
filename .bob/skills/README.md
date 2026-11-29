@@ -320,9 +320,25 @@ The handoff file uses this format:
 - Next steps (ordered):
 ```
 
-Writing `task-handoff.md` is allowed in read-only reviews; the reviewed code is
-never edited. Example: *"Continue the review from
-repos/shop-api/task-handoff.md."*
+Writing `task-handoff.md` and Markdown reports under `reviews/` is allowed in
+read-only reviews; the reviewed code is never edited (review modes enforce this
+with a `fileRegex` on their `edit` permission). Example: *"Continue the review
+from repos/shop-api/task-handoff.md."*
+
+### 8. Evidence & Confidence
+Present in every review skill (security, scalability, patterns,
+maintainability, documentation, 12-factor, business alignment, Mermaid):
+- **Evidence for every finding**: `path:line` with a one-line excerpt, a command
+  and its output line, or a document section
+- **Confidence label**: `Verified` (observed directly), `Inferred` (indirect
+  evidence, reasoning stated), or `Assumed` (unverifiable fact, assumption stated)
+- **No invented facts**: no made-up metrics, versions, scores, or effort
+  estimates; findings without evidence become open questions
+- **Scope & coverage**: each report ends with what was reviewed, skipped, or
+  not assessed
+
+Sections 7 and 8 are generated from `bob_config_collection/shared/` (see
+`shared/blocks.json`). Edit the fragments there, not the generated copies.
 
 ## Customizing Skills
 
@@ -361,13 +377,15 @@ Skills are designed to be reusable across:
 
 To create a new skill:
 
-1. **Copy an existing skill** as a template
+1. **Copy the skill template** `bob_config_collection/templates/SKILL.md` to
+   `bob_config_collection/skills/sdd-<name>/SKILL.md`
 2. **Define the purpose** and expertise areas
 3. **Create the review process** with checklists
 4. **Define the output format** with examples
 5. **Add key questions** and best practices
-6. **Keep the `## Context Efficiency & Task Handoff` section** unchanged from
-   the copied skill
+6. **Register shared sections**: if the skill produces findings, add it to the
+   "Evidence & Confidence" list in `bob_config_collection/shared/blocks.json`,
+   then run `npm run sync:template` in `bob_config_collection/code/`
 7. **Test the skill** on a real project
 8. **Update this README** with the new skill
 

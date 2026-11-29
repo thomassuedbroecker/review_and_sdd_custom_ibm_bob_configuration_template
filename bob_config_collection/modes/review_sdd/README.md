@@ -28,7 +28,7 @@ Usage example on YouTube:
 ## What It Does
 
 - **12 Custom Modes**: Including orchestrator review mode, 7 focused review modes, spec-driven development mode, configuration gap detector, GitHub issue generator, and license impact analysis
-- **12 Reusable Skills** (located in [`SKILLS/`](../../skills/)): Comprehensive coverage of architecture review domains, SDLC discovery and gap analysis, requirements management, requirements traceability analysis, GitHub issue traceability, and AI regulatory compliance provenance
+- **13 Reusable Skills** (located in [`SKILLS/`](../../skills/)): Comprehensive coverage of architecture review domains, Mermaid diagram readability, SDLC discovery and gap analysis, requirements management, requirements traceability analysis, GitHub issue traceability, and AI regulatory compliance provenance
 - **Comprehensive Architecture Reviews**: Conduct multi-dimensional reviews using specialized skills covering security, scalability, patterns, maintainability, and more
 - **Spec-Driven Development**: Manage requirements, craft prompts, and maintain traceability throughout the development lifecycle
 - **Adaptive Configuration**: Use the Grill Me discovery pattern to clarify SDLC intent, detect gaps, and propose new capabilities based on emerging requirements; back-question the user mid-task whenever required facts (stakeholders, goals, priorities, acceptance criteria) are missing, instead of inventing them
@@ -131,8 +131,8 @@ Review the available modes and skills to understand capabilities:
 | 📋 GitHub Issue Generator | Converts todo lists and findings into GitHub issues |
 | 🔍 License Impact Analysis | Assesses license posture, SBOM/provenance evidence, jurisdiction impact, and repository health score (see [license-impact-analysis-mode.md](license-impact-analysis-mode.md)) |
 
-The configuration also includes **12 reusable skills**: seven architecture
-review skills, one SDLC discovery and gap-analysis skill, one
+The configuration also includes **13 reusable skills**: seven architecture
+review skills, one Mermaid diagram readability skill, one SDLC discovery and gap-analysis skill, one
 requirements-management skill, one requirements-traceability analysis skill,
 one GitHub issue traceability skill, and one AI regulatory compliance
 provenance skill. Each skill lives in its own folder
