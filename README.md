@@ -28,6 +28,11 @@ Usage example on YouTube:
 
 [![Use IBM Bob with custom Specification Driven Development (SDD) Modes and GitHub Integration](https://img.youtube.com/vi/33zFrqwhKOI/0.jpg)](https://www.youtube.com/watch?v=33zFrqwhKOI)
 
+### 🎬 Video
+
+Watch the video on YouTube for an additional SDD walkthrough:
+
+[![Watch the video on YouTube](https://img.youtube.com/vi/3-VWSwpkjFM/hqdefault.jpg)](https://youtu.be/3-VWSwpkjFM)
 
 📚 **[View Full Documentation](./.bob/documentation/README-ARCHITECTURE-REVIEW.md)**
 
